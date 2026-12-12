@@ -1,6 +1,6 @@
--- Infinity Prospect | Central de ofertas (v1) — SQL NÃO APLICADO.
--- Este arquivo fica em db/ (fora de supabase/migrations) para não ser aplicado por 'supabase db push' sem revisão.
--- Aplicar somente após aprovação explícita. Depende de public.is_admin() já existente.
+-- Infinity Prospect | Central de ofertas (v1) — APLICADO no projeto bzpqsyjsnqcsseswtsvu (migrações infinity_offers_v1 e infinity_offers_v1_tighten_grants).
+-- Mantido fora de supabase/migrations para não ser reaplicado por 'supabase db push' sem revisão.
+-- Depende de public.is_admin() já existente.
 -- Execute no Supabase SQL Editor do projeto conectado ao site.
 -- Esta tabela não cria nem altera planos: cada oferta aponta para um plan_id já existente.
 
@@ -65,5 +65,8 @@ create policy "Admins can delete infinity offers"
   to authenticated
   using (public.is_admin());
 
-grant select on public.infinity_offers to anon, authenticated;
-grant insert, update, delete on public.infinity_offers to authenticated;
+-- Grants restritos: os defaults do Supabase davam a anon/authenticated todos os privilégios (inclusive TRUNCATE, que o RLS não bloqueia).
+revoke all on public.infinity_offers from anon;
+revoke truncate, references, trigger on public.infinity_offers from authenticated;
+grant select on public.infinity_offers to anon;
+grant select, insert, update, delete on public.infinity_offers to authenticated;

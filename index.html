@@ -1054,6 +1054,53 @@ body.landing-mode .landing-reveal.delay-1{transition-delay:.08s}.landing-reveal.
 }
 </style>
 
+<style id="infinity-offers-admin-v1">
+/* V23 — Central de ofertas: edição simples, vinculada ao catálogo oficial de planos. */
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:6px;margin:0 0 16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.admin-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:9px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer}
+.admin-tabs button.active{background:rgba(224,17,31,.13);border-color:rgba(224,17,31,.28);color:#fff}
+.admin-tabs button span{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:7px;background:rgba(255,255,255,.07);font-size:13px}
+.admin-panel{min-width:0}
+.offer-admin-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:8px 0 16px;padding:17px 18px;border:1px solid rgba(224,17,31,.2);border-radius:15px;background:linear-gradient(120deg,rgba(224,17,31,.09),rgba(255,255,255,.018) 55%,rgba(255,255,255,.01))}
+.offer-admin-intro h2{margin:0 0 5px;font-size:16px}.offer-admin-intro p{margin:0;color:var(--muted);font-size:12px;line-height:1.6;max-width:680px}
+.offer-admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+.offer-admin-toolbar small{color:var(--muted);font-size:11px;line-height:1.5;max-width:570px}
+.offer-editor{margin:14px 0 18px;padding:19px;border:1px solid rgba(224,17,31,.28);border-radius:16px;background:linear-gradient(145deg,#171316,#101014);box-shadow:0 15px 35px rgba(0,0,0,.2)}
+.offer-editor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}.offer-editor-head h3{font-size:17px;margin:0 0 4px}.offer-editor-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.offer-editor-section{margin:17px 0 8px;padding-top:14px;border-top:1px solid var(--line-soft)}.offer-editor-section:first-of-type{padding-top:0;border-top:0;margin-top:0}
+.offer-editor-section h4{margin:0 0 11px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ff929e}
+.offer-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.offer-editor .field.full{grid-column:1/-1}.offer-editor .field label{font-size:11px}.offer-editor .field input,.offer-editor .field select,.offer-editor .field textarea{min-height:42px;background:#0b0c10;border-color:#30252a;font-size:12px}.offer-editor .field textarea{min-height:82px;line-height:1.5}
+.offer-editor .offer-help{grid-column:1/-1;margin:-2px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.offer-editor-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.offer-active-check{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:750;color:var(--text)}.offer-active-check input{accent-color:#e0111f;width:16px;height:16px}
+.offer-editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.offer-admin-status{margin:10px 0;color:var(--muted);font-size:11px;line-height:1.5}.offer-admin-status.error{color:#ff9ba5}.offer-admin-status.ok{color:#8de0b3}
+.offer-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:19px 0 10px}.offer-list-head h3{margin:0;font-size:14px}
+.offer-admin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.offer-admin-card{position:relative;min-width:0;padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#17171b,#101114);overflow:hidden}
+.offer-admin-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#e0111f}.offer-admin-card.is-off:before{background:#666}
+.offer-admin-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}.offer-admin-card h4{margin:0 0 6px;font-size:14px;overflow-wrap:anywhere}.offer-admin-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.offer-admin-meta{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0}.offer-meta-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:#c9c1c4;background:rgba(255,255,255,.025);font-size:9px;font-weight:800}
+.offer-state{display:inline-flex;align-items:center;padding:4px 7px;border:1px solid rgba(88,207,145,.22);border-radius:999px;background:rgba(88,207,145,.07);color:#8fe0b2;font-size:9px;font-weight:850;white-space:nowrap}.offer-state.off{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#a7a0a4}
+.offer-admin-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.offer-admin-actions .btn{font-size:10px;min-height:33px;padding:7px 9px}
+.offer-admin-thumb{width:100%;height:92px;margin:10px 0 0;border:1px solid var(--line);border-radius:9px;object-fit:cover;background:#0b0c10}
+.offer-empty{padding:28px 18px;border:1px dashed var(--line);border-radius:13px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.offer-price-note{padding:10px 12px;border:1px solid rgba(158,220,255,.13);border-radius:10px;background:rgba(158,220,255,.045);color:#b8dff3;font-size:11px;line-height:1.5}
+@media(max-width:760px){.offer-admin-list{grid-template-columns:1fr}.offer-admin-intro{flex-direction:column}.offer-admin-toolbar>.primary{width:100%}}
+@media(max-width:560px){.offer-editor{padding:15px 12px}.offer-editor-grid{grid-template-columns:1fr}.offer-editor .field.full,.offer-editor .offer-help{grid-column:auto}.offer-editor-bottom{align-items:stretch;flex-direction:column}.offer-editor-actions{width:100%}.offer-editor-actions button{flex:1}.offer-admin-card{padding:13px}}
+
+/* Ofertas para clientes — visual discreto e alinhado à identidade atual. */
+.ip-customer-offer{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin:0 0 20px;padding:18px 20px;border:1px solid rgba(224,17,31,.28);border-radius:17px;background:radial-gradient(360px 150px at 100% 0%,rgba(224,17,31,.16),transparent 72%),linear-gradient(125deg,#171316,#101114 68%);box-shadow:0 13px 34px rgba(0,0,0,.18);overflow:hidden}
+.ip-customer-offer-main{min-width:0;display:flex;align-items:center;gap:13px}.ip-customer-offer-image{width:76px;height:76px;flex:none;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,.1)}
+.ip-customer-offer-kicker{display:block;margin-bottom:6px;color:#ff929e;font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.ip-customer-offer h3{margin:0 0 5px;color:#fff;font-size:16px}.ip-customer-offer p{margin:0;color:#bbb2b5;font-size:11px;line-height:1.55}.ip-customer-offer-plan{display:block;margin-top:8px;color:#fff;font-size:11px;font-weight:800}
+.ip-customer-offer-actions{display:flex;align-items:center;gap:8px;flex:none}.ip-customer-offer-cta{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(120deg,#ed233c,#b3132b);color:#fff;font-size:11px;font-weight:850;white-space:nowrap;box-shadow:0 8px 20px rgba(224,17,31,.18)}.ip-customer-offer-close{width:30px;height:30px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.035);color:#aaa;font-size:18px;line-height:1}
+.ip-offer-toast{position:fixed;z-index:1400;right:18px;bottom:18px;width:min(390px,calc(100vw - 28px));padding:17px;border:1px solid rgba(224,17,31,.34);border-radius:16px;background:linear-gradient(145deg,#1b1619,#0e1014);box-shadow:0 22px 65px rgba(0,0,0,.58);animation:ipOfferIn .22s ease-out}
+.ip-offer-modal{position:fixed;inset:0;z-index:1450;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(9px)}.ip-offer-modal-card{position:relative;width:min(470px,100%);padding:23px;border:1px solid rgba(224,17,31,.34);border-radius:19px;background:linear-gradient(145deg,#1a1519,#0c0f13);box-shadow:0 30px 90px rgba(0,0,0,.6)}.ip-offer-modal-card .ip-customer-offer-main{align-items:flex-start}.ip-offer-modal-card .ip-customer-offer-actions{margin-top:17px;justify-content:flex-end}
+.ip-offer-plan-highlight{outline:2px solid rgba(224,17,31,.72)!important;box-shadow:0 0 0 6px rgba(224,17,31,.10),0 18px 48px rgba(224,17,31,.18)!important;transition:box-shadow .2s ease}
+@keyframes ipOfferIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.ip-customer-offer{grid-template-columns:1fr;gap:13px;padding:15px}.ip-customer-offer-main{align-items:flex-start}.ip-customer-offer-image{width:62px;height:62px}.ip-customer-offer-actions{justify-content:space-between}.ip-customer-offer-cta{flex:1}.ip-offer-toast{right:12px;bottom:12px;width:calc(100vw - 24px)}.ip-offer-modal-card{padding:18px}}
+</style>
 </head>
 <body class="landing-mode">
 
@@ -1617,16 +1664,63 @@ body.landing-mode .landing-reveal.delay-1{transition-delay:.08s}.landing-reveal.
 <!-- ADMIN VIEW -->
 <section class="view" data-view="admin">
   <div class="section-head">
-    <div><span class="eyebrow">Administração</span><h1>Painel administrativo</h1><p class="sub">Acompanhe pedidos PIX e libere assinaturas somente após conferir o comprovante.</p></div>
+    <div><span class="eyebrow">Administração</span><h1>Painel administrativo</h1><p class="sub">Gerencie pagamentos e ofertas em um só lugar, sem alterar o catálogo de planos.</p></div>
     <div class="head-actions"><button class="secondary" type="button" id="adminRefreshBtn">Atualizar</button></div>
   </div>
   <div id="adminGuard" class="empty">Área restrita.</div>
   <div id="adminContent" class="hidden">
-    <div class="stats-grid" id="adminStats"></div>
-    <div class="card" style="margin-top:16px">
-      <div class="card-head"><div><b>Pedidos de pagamento</b><span>Somente pedidos do Supabase</span></div></div>
-      <div id="adminOrdersList" class="stack"></div>
+    <div class="admin-tabs" role="tablist" aria-label="Seções administrativas">
+      <button type="button" id="adminTabOrders" class="active" data-admin-tab="orders" role="tab" aria-selected="true"><span>▤</span> Pagamentos</button>
+      <button type="button" id="adminTabOffers" data-admin-tab="offers" role="tab" aria-selected="false"><span>✦</span> Ofertas inteligentes</button>
     </div>
+    <section class="admin-panel" id="adminPanelOrders" role="tabpanel">
+      <div class="stats-grid" id="adminStats"></div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><b>Pedidos de pagamento</b><span>Somente pedidos do Supabase</span></div></div>
+        <div id="adminOrdersList" class="stack"></div>
+      </div>
+    </section>
+    <section class="admin-panel hidden" id="adminPanelOffers" role="tabpanel">
+      <div class="offer-admin-intro">
+        <div><h2>Central de ofertas</h2><p>Crie uma comunicação, escolha um plano que já existe e defina onde e para quem ela aparece. Os preços e os limites continuam vindo do cadastro oficial dos planos.</p></div>
+        <span class="offer-meta-chip">Planos oficiais · sem duplicação</span>
+      </div>
+      <div class="offer-admin-toolbar">
+        <small>Você pode editar, pausar ou excluir qualquer oferta. Uma oferta só aparece para o público quando estiver ativa e dentro do período definido.</small>
+        <button type="button" class="primary" id="adminNewOffer">＋ Nova oferta</button>
+      </div>
+      <div id="adminOfferStatus" class="offer-admin-status" aria-live="polite"></div>
+      <div class="offer-editor hidden" id="offerEditorPanel">
+        <div class="offer-editor-head"><div><h3 id="offerEditorTitle">Criar oferta</h3><p>Preencha os campos abaixo. Você pode mudar tudo depois.</p></div><button type="button" class="secondary" id="offerEditorClose" aria-label="Fechar editor">✕ Fechar</button></div>
+        <form id="offerEditorForm">
+          <input type="hidden" id="offerId">
+          <div class="offer-editor-section"><h4>1. Conteúdo da oferta</h4><div class="offer-editor-grid">
+            <div class="field full"><label for="offerTitle">Título que o cliente verá *</label><input id="offerTitle" required maxlength="90" placeholder="Ex.: Dê o próximo passo na sua prospecção"></div>
+            <div class="field full"><label for="offerDescription">Mensagem da oferta *</label><textarea id="offerDescription" required maxlength="280" placeholder="Explique de forma simples o benefício do plano."></textarea></div>
+            <div class="field"><label for="offerCta">Texto do botão</label><input id="offerCta" maxlength="32" value="Conhecer plano" placeholder="Conhecer plano"></div>
+            <div class="field"><label for="offerImage">Imagem (URL https, opcional)</label><input id="offerImage" type="url" inputmode="url" placeholder="https://..."></div>
+          </div></div>
+          <div class="offer-editor-section"><h4>2. Plano e público</h4><div class="offer-editor-grid">
+            <div class="field"><label for="offerPlan">Qual plano esta oferta divulga? *</label><select id="offerPlan" required></select></div>
+            <div class="field"><label for="offerAudience">Para quem mostrar?</label><select id="offerAudience"><option value="all">Todos os usuários</option></select></div>
+            <p class="offer-help">O destino do botão é sempre o plano escolhido acima. Não é possível criar um plano novo, mudar preço ou alterar limites por esta tela.</p>
+            <div class="offer-price-note full" id="offerPlanPriceNote">O preço atual será carregado do cadastro do plano selecionado.</div>
+          </div></div>
+          <div class="offer-editor-section"><h4>3. Exibição e período</h4><div class="offer-editor-grid">
+            <div class="field"><label for="offerDisplayType">Formato da oferta</label><select id="offerDisplayType"><option value="card">Card discreto no dashboard</option><option value="toast">Aviso flutuante discreto</option><option value="modal">Janela de oferta especial</option></select></div>
+            <div class="field"><label for="offerCooldown">Intervalo antes de mostrar novamente</label><select id="offerCooldown"><option value="3">A cada 3 dias</option><option value="5">A cada 5 dias</option><option value="7" selected>A cada 7 dias</option><option value="14">A cada 14 dias</option><option value="30">A cada 30 dias</option></select></div>
+            <div class="field"><label for="offerStartsAt">Início (opcional)</label><input id="offerStartsAt" type="date"></div>
+            <div class="field"><label for="offerEndsAt">Encerramento (opcional)</label><input id="offerEndsAt" type="date"></div>
+          </div></div>
+          <div class="offer-editor-bottom">
+            <label class="offer-active-check"><input id="offerIsActive" type="checkbox" checked> Publicar esta oferta quando salvar</label>
+            <div class="offer-editor-actions"><button type="button" class="secondary" id="offerEditorCancel">Cancelar</button><button type="submit" class="primary" id="offerSaveBtn">Salvar oferta</button></div>
+          </div>
+        </form>
+      </div>
+      <div class="offer-list-head"><h3>Ofertas cadastradas</h3><span class="offer-meta-chip" id="offerCount">0 ofertas</span></div>
+      <div class="offer-admin-list" id="adminOffersList"><div class="offer-empty">Carregando suas ofertas…</div></div>
+    </section>
   </div>
 </section>
 
@@ -5360,6 +5454,7 @@ async function renderAdminView(){
  if(!guard||!content)return;
  if(!isAdmin){guard.textContent="Área restrita. Faça login com uma conta de administrador.";guard.classList.remove("hidden");content.classList.add("hidden");return}
  guard.classList.add("hidden");content.classList.remove("hidden");
+ setAdminTab(activeAdminTab);
  const orders=await adminService.loadOrders();
  const stats={pending:orders.filter(o=>o.status==="pending").length,approved:orders.filter(o=>o.status==="approved").length,rejected:orders.filter(o=>o.status==="rejected").length,total:orders.length};
  const badge=document.getElementById("navBadgeAdmin");if(badge){badge.textContent=stats.pending;badge.classList.toggle("hidden",stats.pending===0)}
@@ -5387,6 +5482,153 @@ async function adminReject(id){
 }
 window.adminApprove=adminApprove;window.adminReject=adminReject;
 document.getElementById("adminRefreshBtn")?.addEventListener("click",()=>renderAdminView());
+
+let activeAdminTab="orders";
+const OFFERS_TABLE="infinity_offers";
+const offerService={
+ async loadAdmin(){
+  if(!SUPABASE_READY||!isAdmin)throw new Error("Acesso administrativo indisponível.");
+  const {data,error}=await supabaseClient.from(OFFERS_TABLE).select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  return data||[];
+ },
+ async save(payload,id=""){
+  if(!SUPABASE_READY||!isAdmin)throw new Error("Acesso administrativo negado.");
+  const query=id?supabaseClient.from(OFFERS_TABLE).update({...payload,updated_at:new Date().toISOString()}).eq("id",id):supabaseClient.from(OFFERS_TABLE).insert(payload);
+  const {data,error}=await query.select("*").single();
+  if(error)throw error;
+  return data;
+ },
+ async setActive(id,isActive){
+  if(!SUPABASE_READY||!isAdmin)throw new Error("Acesso administrativo negado.");
+  const {error}=await supabaseClient.from(OFFERS_TABLE).update({is_active:!!isActive,updated_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw error;
+ },
+ async remove(id){
+  if(!SUPABASE_READY||!isAdmin)throw new Error("Acesso administrativo negado.");
+  const {error}=await supabaseClient.from(OFFERS_TABLE).delete().eq("id",id);
+  if(error)throw error;
+ },
+ async loadActive(){
+  if(!SUPABASE_READY)return [];
+  const {data,error}=await supabaseClient.from(OFFERS_TABLE).select("id,title,description,cta_label,plan_id,audience_plan,display_type,image_url,starts_at,ends_at,cooldown_days,is_active,created_at").eq("is_active",true).order("created_at",{ascending:false});
+  if(error){console.debug("Ofertas ainda indisponíveis:",error.message);return []}
+  const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return (data||[]).filter(o=>{
+   if(o.starts_at&&new Date(o.starts_at+"T00:00:00")>today)return false;
+   if(o.ends_at&&new Date(o.ends_at+"T23:59:59")<now)return false;
+   return !!PLANS[o.plan_id];
+  });
+ }
+};
+
+function setAdminTab(tab){
+ activeAdminTab=tab==="offers"?"offers":"orders";
+ document.querySelectorAll("[data-admin-tab]").forEach(btn=>{
+  const active=btn.dataset.adminTab===activeAdminTab;
+  btn.classList.toggle("active",active);btn.setAttribute("aria-selected",active?"true":"false");
+ });
+ document.getElementById("adminPanelOrders")?.classList.toggle("hidden",activeAdminTab!=="orders");
+ document.getElementById("adminPanelOffers")?.classList.toggle("hidden",activeAdminTab!=="offers");
+ if(activeAdminTab==="offers")renderAdminOffers();
+}
+function offerPlanOptions(selected=""){
+ return PLAN_ORDER.map(key=>`<option value="${key}" ${key===selected?"selected":""}>${esc(PLANS[key].name)} · ${key==="free"?"Gratuito":brl(PLAN_PRICES[key])+" / mês"}</option>`).join("");
+}
+function offerAudienceOptions(selected="all"){
+ return `<option value="all" ${selected==="all"?"selected":""}>Todos os usuários</option>`+PLAN_ORDER.map(key=>`<option value="${key}" ${key===selected?"selected":""}>Usuários do ${esc(PLANS[key].name)}</option>`).join("");
+}
+function refreshOfferSelects(planKey="",audience="all"){
+ const plan=document.getElementById("offerPlan"),target=document.getElementById("offerAudience");
+ if(plan)plan.innerHTML=offerPlanOptions(planKey||PLAN_ORDER[1]);
+ if(target)target.innerHTML=offerAudienceOptions(audience);
+ updateOfferPlanPrice();
+}
+function updateOfferPlanPrice(){
+ const key=document.getElementById("offerPlan")?.value;
+ const note=document.getElementById("offerPlanPriceNote");
+ if(!note||!PLANS[key])return;
+ const price=PLAN_PRICES[key]??0;
+ note.textContent=`Plano selecionado: ${PLANS[key].name}. Preço cadastrado: ${price===0?"Gratuito":brl(price)+" por mês"}. Os limites e o preço são mantidos no catálogo oficial.`;
+}
+function setOfferEditorOpen(open){document.getElementById("offerEditorPanel")?.classList.toggle("hidden",!open)}
+function openOfferEditor(offer=null){
+ const form=document.getElementById("offerEditorForm");if(!form)return;
+ form.reset();
+ document.getElementById("offerId").value=offer?.id||"";
+ document.getElementById("offerTitle").value=offer?.title||"";
+ document.getElementById("offerDescription").value=offer?.description||"";
+ document.getElementById("offerCta").value=offer?.cta_label||"Conhecer plano";
+ document.getElementById("offerImage").value=offer?.image_url||"";
+ refreshOfferSelects(offer?.plan_id||PLAN_ORDER[1],offer?.audience_plan||"all");
+ document.getElementById("offerDisplayType").value=offer?.display_type||"card";
+ document.getElementById("offerCooldown").value=String(offer?.cooldown_days||7);
+ document.getElementById("offerStartsAt").value=offer?.starts_at||"";
+ document.getElementById("offerEndsAt").value=offer?.ends_at||"";
+ document.getElementById("offerIsActive").checked=offer?!!offer.is_active:true;
+ document.getElementById("offerEditorTitle").textContent=offer?"Editar oferta":"Criar oferta";
+ document.getElementById("offerSaveBtn").textContent=offer?"Salvar alterações":"Salvar oferta";
+ setOfferEditorOpen(true);
+ document.getElementById("offerEditorPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function adminOfferCardHTML(o){
+ const plan=PLANS[o.plan_id];const audience=o.audience_plan==="all"?"Todos os usuários":(PLANS[o.audience_plan]?.name||"Público não definido");
+ const display={card:"Card no dashboard",toast:"Aviso discreto",modal:"Janela especial"}[o.display_type]||"Card no dashboard";
+ const schedule=[o.starts_at?"A partir de "+fmtDate(o.starts_at):"Sem data inicial",o.ends_at?"Até "+fmtDate(o.ends_at):"Sem data final"].join(" · ");
+ const image=offerSafeImage(o.image_url);
+ return `<article class="offer-admin-card ${o.is_active?"":"is-off"}"><div class="offer-admin-card-top"><div><h4>${esc(o.title)}</h4><p>${esc(o.description)}</p></div><span class="offer-state ${o.is_active?"":"off"}">${o.is_active?"Ativa":"Pausada"}</span></div>${image?`<img class="offer-admin-thumb" src="${esc(image)}" alt="Imagem da oferta" loading="lazy">`:""}<div class="offer-admin-meta"><span class="offer-meta-chip">Plano: ${esc(plan?.name||o.plan_id)}</span><span class="offer-meta-chip">${esc(plan?((PLAN_PRICES[o.plan_id]??0)===0?"Gratuito":brl(PLAN_PRICES[o.plan_id])+"/mês"):"Plano não encontrado")}</span><span class="offer-meta-chip">${esc(display)}</span><span class="offer-meta-chip">${esc(audience)}</span><span class="offer-meta-chip">${esc(schedule)}</span></div><div class="offer-admin-actions"><button type="button" class="btn" data-offer-edit="${esc(o.id)}">Editar</button><button type="button" class="btn" data-offer-toggle="${esc(o.id)}" data-active="${o.is_active?"1":"0"}">${o.is_active?"Pausar":"Ativar"}</button><button type="button" class="btn danger" data-offer-delete="${esc(o.id)}">Excluir</button></div></article>`;
+}
+function offerTableMissingMessage(error){
+ const msg=String(error?.message||error||"");
+ return /infinity_offers|relation|schema cache|does not exist|could not find the table/i.test(msg)
+  ?"A tabela de ofertas ainda não foi criada no Supabase. Execute o arquivo SQL de configuração que acompanha esta versão e depois toque em Atualizar."
+  :"Não foi possível carregar as ofertas. Confira a conexão do Supabase e as permissões da conta administradora.";
+}
+async function renderAdminOffers(){
+ const list=document.getElementById("adminOffersList"),status=document.getElementById("adminOfferStatus"),count=document.getElementById("offerCount");
+ if(!list||!isAdmin)return;
+ list.innerHTML='<div class="offer-empty">Carregando ofertas…</div>';
+ try{
+  const offers=await offerService.loadAdmin();
+  if(count)count.textContent=offers.length+ (offers.length===1?" oferta":" ofertas");
+  if(status){status.className="offer-admin-status ok";status.textContent="Ofertas sincronizadas com o Supabase. As alterações ficam disponíveis para os usuários depois de salvar."}
+  list.innerHTML=offers.length?offers.map(adminOfferCardHTML).join(""):'<div class="offer-empty">Nenhuma oferta cadastrada ainda.<br>Toque em <b>Nova oferta</b> para criar a primeira.</div>';
+ }catch(error){
+  console.error("Falha ao carregar ofertas:",error);
+  if(status){status.className="offer-admin-status error";status.textContent=offerTableMissingMessage(error)}
+  if(count)count.textContent="—";
+  list.innerHTML='<div class="offer-empty">Ainda não foi possível acessar o cadastro de ofertas.<br>Depois de configurar a tabela no Supabase, toque em Atualizar.</div>';
+ }
+}
+document.querySelectorAll("[data-admin-tab]").forEach(btn=>btn.addEventListener("click",()=>setAdminTab(btn.dataset.adminTab)));
+document.getElementById("adminNewOffer")?.addEventListener("click",()=>openOfferEditor());
+document.getElementById("offerEditorClose")?.addEventListener("click",()=>setOfferEditorOpen(false));
+document.getElementById("offerEditorCancel")?.addEventListener("click",()=>setOfferEditorOpen(false));
+document.getElementById("offerPlan")?.addEventListener("change",updateOfferPlanPrice);
+document.getElementById("offerEditorForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!isAdmin){toast("Acesso administrativo negado.");return}
+ const title=document.getElementById("offerTitle").value.trim(),description=document.getElementById("offerDescription").value.trim();
+ const plan=document.getElementById("offerPlan").value,id=document.getElementById("offerId").value;
+ const imageRaw=document.getElementById("offerImage").value.trim();
+ if(!title||!description||!PLANS[plan]){toast("Preencha o título, a mensagem e selecione um plano válido.");return}
+ const image=imageRaw?offerSafeImage(imageRaw):"";
+ if(imageRaw&&!image){toast("A imagem precisa usar um endereço HTTPS válido.");return}
+ const starts=document.getElementById("offerStartsAt").value||null,ends=document.getElementById("offerEndsAt").value||null;
+ if(starts&&ends&&ends<starts){toast("A data de encerramento precisa ser posterior à data de início.");return}
+ const payload={title,description,cta_label:document.getElementById("offerCta").value.trim()||"Conhecer plano",image_url:image||null,plan_id:plan,audience_plan:document.getElementById("offerAudience").value,display_type:document.getElementById("offerDisplayType").value,cooldown_days:Number(document.getElementById("offerCooldown").value)||7,starts_at:starts,ends_at:ends,is_active:document.getElementById("offerIsActive").checked};
+ const button=document.getElementById("offerSaveBtn");button.disabled=true;button.textContent="Salvando…";
+ try{await offerService.save(payload,id);toast(id?"Oferta atualizada.":"Oferta cadastrada.");setOfferEditorOpen(false);await renderAdminOffers()}
+ catch(error){console.error("Falha ao salvar oferta:",error);const status=document.getElementById("adminOfferStatus");if(status){status.className="offer-admin-status error";status.textContent=offerTableMissingMessage(error)}toast("Não foi possível salvar a oferta. Confira a configuração do Supabase.")}
+ finally{button.disabled=false;button.textContent=id?"Salvar alterações":"Salvar oferta"}
+});
+document.getElementById("adminOffersList")?.addEventListener("click",async e=>{
+ const edit=e.target.closest("[data-offer-edit]");
+ const toggle=e.target.closest("[data-offer-toggle]");
+ const del=e.target.closest("[data-offer-delete]");
+ if(edit){try{const rows=await offerService.loadAdmin();const item=rows.find(o=>String(o.id)===edit.dataset.offerEdit);if(item)openOfferEditor(item)}catch(error){toast(offerTableMissingMessage(error))}return}
+ if(toggle){toggle.disabled=true;try{await offerService.setActive(toggle.dataset.offerToggle,toggle.dataset.active!=="1");toast(toggle.dataset.active==="1"?"Oferta pausada.":"Oferta ativada.");await renderAdminOffers()}catch(error){toast("Não foi possível alterar o status da oferta.");toggle.disabled=false}return}
+ if(del){if(!confirm("Excluir esta oferta? Esta ação não poderá ser desfeita."))return;del.disabled=true;try{await offerService.remove(del.dataset.offerDelete);toast("Oferta excluída.");await renderAdminOffers()}catch(error){toast("Não foi possível excluir a oferta.");del.disabled=false}}
+});
 
 const cloudLeadService={
  snapshot:new Map(),
@@ -5678,7 +5920,63 @@ function emptyStateHTML(filteredMsg){
 }
 
 /* ================= DASHBOARD ================= */
+/* ================= DASHBOARD ================= */
+function offerSafeImage(value){
+ if(!value)return "";
+ try{const url=new URL(String(value),window.location.href);return url.protocol==="https:"?url.href:""}catch{return ""}
+}
+function offerDismissKey(id){return "infinity_offer_seen_v1:"+(authUser?.id||"visitor")+":"+String(id)}
+function markOfferSeen(offer){
+ const days=Math.max(1,Math.min(30,Number(offer.cooldown_days)||7));
+ const record=JSON.stringify({until:Date.now()+days*86400000});
+ try{
+  localStorage.setItem(offerDismissKey(offer.id),record);
+  localStorage.setItem("infinity_offer_global_seen_v1:"+(authUser?.id||"visitor"),record);
+ }catch{}
+}
+function offerIsCoolingDown(offer){
+ try{
+  const saved=JSON.parse(localStorage.getItem(offerDismissKey(offer.id))||"null");
+  const global=JSON.parse(localStorage.getItem("infinity_offer_global_seen_v1:"+(authUser?.id||"visitor"))||"null");
+  return Number(saved?.until||0)>Date.now()||Number(global?.until||0)>Date.now();
+ }catch{return false}
+}
+function customerOfferMarkup(offer,kind){
+ const plan=PLANS[offer.plan_id];if(!plan)return "";
+ const image=offerSafeImage(offer.image_url),price=PLAN_PRICES[offer.plan_id]??0;
+ const priceText=price===0?"Plano gratuito":"Plano disponível por "+brl(price)+" / mês";
+ const content=`<div class="ip-customer-offer-main">${image?`<img class="ip-customer-offer-image" src="${esc(image)}" alt="Imagem da oferta" loading="lazy">`:""}<div><span class="ip-customer-offer-kicker">Oportunidade para você</span><h3>${esc(offer.title)}</h3><p>${esc(offer.description)}</p><span class="ip-customer-offer-plan">${esc(plan.name)} · ${esc(priceText)}</span></div></div>`;
+ const close=`<button type="button" class="ip-customer-offer-close" data-offer-dismiss="${esc(offer.id)}" aria-label="Fechar oferta">×</button>`;
+ const cta=`<button type="button" class="ip-customer-offer-cta" data-offer-plan="${esc(offer.plan_id)}" data-offer-id="${esc(offer.id)}">${esc(offer.cta_label||"Conhecer plano")} →</button>`;
+ if(kind==="modal")return `<div class="ip-offer-modal" data-offer-shell="${esc(offer.id)}"><div class="ip-offer-modal-card" role="dialog" aria-modal="true" aria-label="${esc(offer.title)}">${close}${content}<div class="ip-customer-offer-actions">${cta}</div></div></div>`;
+ if(kind==="toast")return `<aside class="ip-offer-toast" data-offer-shell="${esc(offer.id)}"><div class="ip-customer-offer-actions" style="justify-content:space-between;margin-bottom:9px"><span class="ip-customer-offer-kicker">Oportunidade para você</span>${close}</div><h3 style="margin:0 0 5px;font-size:15px">${esc(offer.title)}</h3><p style="margin:0;color:#bbb2b5;font-size:11px;line-height:1.55">${esc(offer.description)}</p><span class="ip-customer-offer-plan">${esc(plan.name)} · ${esc(priceText)}</span><div class="ip-customer-offer-actions" style="margin-top:12px">${cta}</div></aside>`;
+ return `<article class="ip-customer-offer" data-offer-shell="${esc(offer.id)}">${content}<div class="ip-customer-offer-actions">${cta}${close}</div></article>`;
+}
+let customerOfferRequest=0;
+async function renderCustomerOffers(){
+ const dashboard=document.querySelector('[data-view="dashboard"]');if(!dashboard)return;
+ let mount=document.getElementById("customerOffersMount");
+ if(!mount){mount=document.createElement("div");mount.id="customerOffersMount";const head=dashboard.querySelector(".page-head");if(head)head.insertAdjacentElement("afterend",mount);else dashboard.prepend(mount)}
+ mount.innerHTML="";
+ const request=++customerOfferRequest;
+ if(!SUPABASE_READY)return;
+ const offers=await offerService.loadActive();
+ if(request!==customerOfferRequest||state.view!=="dashboard")return;
+ const audience=planKey();
+ const selected=offers.find(o=>(o.audience_plan==="all"||o.audience_plan===audience)&&!offerIsCoolingDown(o));
+ if(!selected)return;
+ markOfferSeen(selected);
+ const type=["card","toast","modal"].includes(selected.display_type)?selected.display_type:"card";
+ mount.innerHTML=customerOfferMarkup(selected,type);
+}
+document.addEventListener("click",e=>{
+ const close=e.target.closest?.("[data-offer-dismiss]");
+ if(close){const id=close.dataset.offerDismiss;const shell=document.querySelector(`[data-offer-shell="${CSS.escape(id)}"]`);shell?.remove();return}
+ const cta=e.target.closest?.("[data-offer-plan]");
+ if(cta){const key=cta.dataset.offerPlan;if(!PLANS[key])return;setView("planos");setTimeout(()=>{const card=document.querySelector(`[data-plan-card="${CSS.escape(key)}"]`);if(card){card.classList.add("ip-offer-plan-highlight");card.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>card.classList.remove("ip-offer-plan-highlight"),2600)}},120)}
+});
 function renderDashboard(){
+ renderCustomerOffers();
  const s=companyService.computeStats(leads);
  const faturamento=leads.reduce((sum,l)=>sum+parseMoney(l.faturamento),0);
  const lucro=leads.reduce((sum,l)=>sum+parseMoney(l.lucro),0);
@@ -6220,7 +6518,7 @@ function renderPlanosView(){
   else btn=`<button type="button" class="${k==="premium"?"primary":"secondary"}" data-buy="${k}">Ativar ${esc(p.name)} — ${brl(price)}</button>`;
   const tag=free?'<span class="pl-tag">Plano grátis</span>':(k==="premium"?'<span class="pl-tag">Menor custo por busca</span>':(isCur?'<span class="pl-tag g">Seu plano</span>':""));
   const icon=`<span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.8"/><path d="M7 14h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>`;
-  return `<div class="pl-card ${free?"free ":""}${k==="premium"?"best ":""}${isCur?"cur":""}">${tag}
+  return `<div data-plan-card="${k}" class="pl-card ${free?"free ":""}${k==="premium"?"best ":""}${isCur?"cur":""}">${tag}
    <div class="pl-card-top">${icon}</div>
    <h3 class="pl-name">${esc(p.name)}</h3>
    <div class="pl-price"><b>${free?"Grátis":brl(price)}</b><span>${free?"sem cobrança":"/mês"}</span></div>

@@ -6037,6 +6037,60 @@ function renderProspeccao(){
  renderPaged("pr",data,state.pages.prospeccao);
 }
 
+/* ================= LISTAS DO CRM (funções que faltavam) ================= */
+function renderPaged(prefix,data,page){
+ const list=document.getElementById(prefix+"_list");
+ const more=document.getElementById(prefix+"_loadmore");
+ if(!list)return;
+ const size=state.pageSize||50;
+ const shown=data.slice(0,Math.max(1,page)*size);
+ list.innerHTML=data.length?shown.map(cardHTML).join(""):emptyStateHTML("Nenhuma empresa encontrada com esses filtros.");
+ if(more)more.classList.toggle("hidden",shown.length>=data.length);
+}
+function loadMoreList(prefix){
+ const key=prefix==="pr"?"prospeccao":"todas";
+ state.pages[key]=(state.pages[key]||1)+1;
+ if(prefix==="pr")renderProspeccao();else renderTodas();
+}
+function getTodasFiltered(){
+ const val=id=>document.getElementById(id)?.value;
+ const chk=id=>!!document.getElementById(id)?.checked;
+ const q=(val("td_search")||"").trim();
+ const status=val("td_status")||"all",site=val("td_siteType")||"all",prio=val("td_priority")||"all";
+ const wa=chk("td_hasWhats"),insta=chk("td_hasInsta");
+ let data=leads.filter(l=>companyService.matchesText(l,q));
+ if(status!=="all")data=data.filter(l=>l.status===status);
+ if(site!=="all")data=data.filter(l=>(l.siteType||"Não encontrado")===site);
+ if(prio!=="all")data=data.filter(l=>scoringService.computeScore(l).level===prio);
+ if(wa)data=data.filter(l=>!!whatsappService.waUrl(l));
+ if(insta)data=data.filter(l=>!!String(l.instagram||"").trim());
+ const active=[status!=="all",site!=="all",prio!=="all",wa,insta].filter(Boolean).length;
+ return {data:companyService.sortLeads(data,val("td_sort")||"recentes"),active};
+}
+function renderTodas(){
+ const {data,active}=getTodasFiltered();
+ const count=document.getElementById("td_filterCount");
+ if(count){count.textContent=String(active);count.classList.toggle("hidden",!active)}
+ renderPaged("td",data,state.pages.todas||1);
+}
+function resetTodasFilters(){
+ ["td_status","td_siteType","td_priority"].forEach(id=>{const el=document.getElementById(id);if(el)el.value="all"});
+ ["td_hasWhats","td_hasInsta"].forEach(id=>{const el=document.getElementById(id);if(el)el.checked=false});
+ state.pages.todas=1;
+ renderTodas();
+}
+function renderStageList(listId,statuses,emptyMsg){
+ const el=document.getElementById(listId);
+ if(!el)return;
+ const items=leads
+  .filter(l=>statuses.includes(l.status))
+  .sort((a,b)=>statuses.indexOf(a.status)-statuses.indexOf(b.status)||new Date(b.updatedAt||b.createdAt||0)-new Date(a.updatedAt||a.createdAt||0));
+ el.innerHTML=items.length?items.map(cardHTML).join(""):emptyHTML(emptyMsg);
+}
+function renderInteressados(){renderStageList("in_list",["Interessado","Negociação"],"Nenhum interessado ainda.")}
+function renderNegociacoes(){renderStageList("ng_list",["Negociação"],"Nenhuma negociação em andamento.")}
+function renderClientes(){renderStageList("cl_list",["Cliente"],"Nenhum cliente convertido ainda.")}
+
 /* ================= ABORDADAS (kanban-lite) ================= */
 function renderAbordadas(){
  if(leads.length===0){
@@ -6638,7 +6692,7 @@ function renderConfigView(){
  document.getElementById("apiToggle").classList.toggle("on",apiConfig.enabled);
  document.getElementById("apiProvider").value=apiConfig.provider||"geoapify";
  document.getElementById("apiBaseUrl").value=apiConfig.baseUrl||"";
- document.getElementById("apiKey").value=apiConfig.apiKey||"";
+ const apiKeyEl=document.getElementById("apiKey");if(apiKeyEl)apiKeyEl.value=apiConfig.apiKey||"";
  document.getElementById("apiIncludeRating").checked=!!apiConfig.includeRating;
  const labels={geoapify:"Geoapify ativa",here:"HERE ativo",google_places:"Google Places ativo",custom:"API ativa"};
  document.getElementById("apiStatusLabel").textContent=apiConfig.enabled?(labels[apiConfig.provider]||"API ativa"):"Modo local ativo";
@@ -6695,6 +6749,10 @@ bindSearch("td_search",()=>{state.pages.todas=1;renderTodas()});
 document.getElementById("td_status").addEventListener("change",()=>{state.pages.todas=1;renderTodas()});
 document.getElementById("td_siteType").addEventListener("change",()=>{state.pages.todas=1;renderTodas()});
 document.getElementById("td_sort").addEventListener("change",renderTodas);
+["td_priority","td_hasWhats","td_hasInsta"].forEach(id=>document.getElementById(id)?.addEventListener("change",()=>{state.pages.todas=1;renderTodas()}));
+document.getElementById("td_clear")?.addEventListener("click",resetTodasFilters);
+document.getElementById("td_loadmoreBtn")?.addEventListener("click",()=>loadMoreList("td"));
+document.getElementById("pr_loadmoreBtn")?.addEventListener("click",()=>loadMoreList("pr"));
 
 /* ================= ABORDAGEM (mensagem semiautomática) ================= */
 /* ================= REVISÃO DE LEADS (um por vez, inspirado em fluxos de prospecção reais) ================= */
@@ -6743,7 +6801,7 @@ document.getElementById("abordagemPreviewBtn").addEventListener("click",()=>{
 
 const reviewModalEl=document.getElementById("reviewModal");
 let reviewQueue=[],reviewIndex=0;
-document.getElementById("pr_reviewBtn").addEventListener("click",()=>{
+document.getElementById("pr_reviewBtn")?.addEventListener("click",()=>{
  reviewQueue=companyService.sortLeads(getProspeccaoFiltered(),"prioridade");
  if(!reviewQueue.length){toast("Nenhum lead pra revisar com os filtros atuais.");return}
  reviewIndex=0;

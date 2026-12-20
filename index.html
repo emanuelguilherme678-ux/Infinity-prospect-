@@ -2770,6 +2770,131 @@ input:focus,select:focus,textarea:focus{border-color:rgba(158,220,255,.55)!impor
 @media(max-width:640px){.ip-customer-offer{grid-template-columns:1fr;gap:13px;padding:15px}.ip-customer-offer-main{align-items:flex-start}.ip-customer-offer-image{width:62px;height:62px}.ip-customer-offer-actions{justify-content:space-between}.ip-customer-offer-cta{flex:1}.ip-offer-toast{right:12px;bottom:12px;width:calc(100vw - 24px)}.ip-offer-modal-card{padding:18px}}
 </style>
 
+<style id="admin-redesign-v1">
+/* Painel administrativo: layout claro, cores vivas, escopo restrito à seção admin */
+section.view[data-view="admin"]{
+  --ad-card:#161b26;--ad-card-2:#1c2230;--ad-line:rgba(255,255,255,.09);
+  --ad-text:#f3f5fa;--ad-muted:#a1aabd;
+  --ad-red:#ff4d5d;--ad-orange:#ff8a3d;--ad-amber:#ffc23d;--ad-green:#2fd680;--ad-blue:#4aa8ff;--ad-violet:#a77bff;
+  color:var(--ad-text);padding:0 0 56px;margin:0 auto;max-width:1180px;
+}
+section.view[data-view="admin"] *{box-sizing:border-box}
+section.view[data-view="admin"] .section-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;
+  padding:24px;border-radius:22px;margin:0 0 18px;
+  background:linear-gradient(120deg,rgba(255,77,93,.22),rgba(167,123,255,.16) 55%,rgba(74,168,255,.12));
+  border:1px solid var(--ad-line);
+}
+section.view[data-view="admin"] .section-head .eyebrow{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ad-red);margin-bottom:6px;
+}
+section.view[data-view="admin"] .section-head h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.02em}
+section.view[data-view="admin"] .section-head p.sub{margin:8px 0 0;color:var(--ad-muted);font-size:14px;line-height:1.55;max-width:640px}
+section.view[data-view="admin"] .head-actions button{
+  border-radius:12px;padding:12px 18px;font-weight:700;background:var(--ad-card-2);color:var(--ad-text);border:1px solid var(--ad-line);cursor:pointer;
+}
+section.view[data-view="admin"] .head-actions button:hover{border-color:var(--ad-blue);color:var(--ad-blue)}
+section.view[data-view="admin"] .empty{color:var(--ad-muted);text-align:center;padding:28px 12px;font-size:14px}
+
+section.view[data-view="admin"] .admin-tabs{
+  display:flex;gap:6px;padding:6px;margin:0 0 18px;border-radius:16px;background:var(--ad-card);border:1px solid var(--ad-line);overflow-x:auto;
+}
+section.view[data-view="admin"] .admin-tabs button{
+  flex:1 1 0;min-width:max-content;border:0;background:transparent;color:var(--ad-muted);
+  padding:12px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+section.view[data-view="admin"] .admin-tabs button.active{
+  background:linear-gradient(135deg,var(--ad-red),var(--ad-orange));color:#fff;box-shadow:0 10px 24px rgba(255,77,93,.28);
+}
+
+section.view[data-view="admin"] #adminStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+section.view[data-view="admin"] .stat-card{
+  background:var(--ad-card);border:1px solid var(--ad-line);border-radius:18px;padding:16px 18px;border-top:4px solid var(--c,var(--ad-blue));
+}
+section.view[data-view="admin"] .stat-card:nth-child(1){--c:var(--ad-amber)}
+section.view[data-view="admin"] .stat-card:nth-child(2){--c:var(--ad-green)}
+section.view[data-view="admin"] .stat-card:nth-child(3){--c:var(--ad-red)}
+section.view[data-view="admin"] .stat-card:nth-child(4){--c:var(--ad-blue)}
+section.view[data-view="admin"] .stat-card span{display:block;font-size:12px;font-weight:700;color:var(--ad-muted);text-transform:uppercase;letter-spacing:.06em}
+section.view[data-view="admin"] .stat-card b{display:block;margin-top:8px;font-size:32px;line-height:1;letter-spacing:-.02em;color:var(--ad-text)}
+
+section.view[data-view="admin"] .card{
+  background:var(--ad-card);border:1px solid var(--ad-line);border-radius:20px;padding:20px;margin-top:0!important;
+}
+section.view[data-view="admin"] .card-head{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+section.view[data-view="admin"] .card-head b{font-size:18px;letter-spacing:-.01em}
+section.view[data-view="admin"] .card-head span{color:var(--ad-muted);font-size:13px}
+
+section.view[data-view="admin"] .admin-order{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px;border-radius:16px;margin-top:10px;background:var(--ad-card-2);border:1px solid var(--ad-line);
+}
+section.view[data-view="admin"] .admin-order-title{font-weight:800;font-size:15px;line-height:1.35}
+section.view[data-view="admin"] .admin-order-meta{color:var(--ad-muted);font-size:12.5px;line-height:1.7;margin-top:8px}
+section.view[data-view="admin"] .admin-order-meta .amount{color:var(--ad-text);font-weight:800}
+section.view[data-view="admin"] .admin-badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800}
+section.view[data-view="admin"] .admin-badge.pending{background:rgba(255,194,61,.16);color:var(--ad-amber)}
+section.view[data-view="admin"] .admin-badge.approved{background:rgba(47,214,128,.16);color:var(--ad-green)}
+section.view[data-view="admin"] .admin-badge.rejected{background:rgba(255,77,93,.16);color:var(--ad-red)}
+section.view[data-view="admin"] .admin-order button{border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;margin-left:6px}
+section.view[data-view="admin"] .admin-order button.primary{background:var(--ad-green);color:#06110b;border:0}
+section.view[data-view="admin"] .admin-order button.secondary{background:transparent;color:var(--ad-red);border:1px solid rgba(255,77,93,.5)}
+
+section.view[data-view="admin"] .admin-panel{display:block}
+section.view[data-view="admin"] .admin-panel.hidden{display:none}
+section.view[data-view="admin"] .offer-admin-intro{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;padding:22px;border-radius:20px;margin-bottom:14px;
+  background:linear-gradient(120deg,rgba(167,123,255,.2),rgba(74,168,255,.12));border:1px solid var(--ad-line);
+}
+section.view[data-view="admin"] .offer-admin-intro h2{margin:0 0 6px;font-size:20px}
+section.view[data-view="admin"] .offer-admin-intro p{margin:0;color:var(--ad-muted);font-size:14px;line-height:1.55;max-width:680px}
+section.view[data-view="admin"] .offer-meta-chip{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--ad-text);font-size:12px;font-weight:700}
+section.view[data-view="admin"] .offer-admin-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+section.view[data-view="admin"] .offer-admin-toolbar small{color:var(--ad-muted);font-size:13px;line-height:1.5;max-width:620px}
+section.view[data-view="admin"] #adminNewOffer{background:linear-gradient(135deg,var(--ad-violet),var(--ad-blue));color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(167,123,255,.3)}
+section.view[data-view="admin"] .offer-list-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px}
+section.view[data-view="admin"] .offer-list-head h3{margin:0;font-size:17px}
+section.view[data-view="admin"] .offer-editor{background:var(--ad-card);border:1px solid var(--ad-line);border-radius:20px;padding:20px;margin-bottom:14px}
+section.view[data-view="admin"] .offer-editor.hidden{display:none}
+section.view[data-view="admin"] .offer-active-check{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ad-text);cursor:pointer;flex:1 1 260px}
+section.view[data-view="admin"] .offer-active-check input[type=checkbox]{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:var(--ad-green)}
+
+section.view[data-view="admin"] .card-head>div{display:flex;flex-direction:column;gap:4px}
+section.view[data-view="admin"] .card{border-left:1px solid var(--ad-line)!important}
+section.view[data-view="admin"] .offer-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+section.view[data-view="admin"] .offer-admin-actions button{border-radius:11px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;background:var(--ad-card-2);color:var(--ad-text);border:1px solid var(--ad-line)}
+section.view[data-view="admin"] .offer-admin-actions button:hover{border-color:var(--ad-blue);color:var(--ad-blue)}
+section.view[data-view="admin"] .offer-admin-card{background:var(--ad-card);border:1px solid var(--ad-line);border-radius:18px;padding:16px;border-left:4px solid var(--ad-green)}
+section.view[data-view="admin"] .offer-admin-card.is-off{border-left-color:var(--ad-muted)}
+section.view[data-view="admin"] .offer-admin-card h4{font-size:16px;margin:0 0 6px}
+section.view[data-view="admin"] .offer-admin-card p{color:var(--ad-muted);font-size:13px;line-height:1.5}
+section.view[data-view="admin"] .offer-admin-card:before{display:none}
+section.view[data-view="admin"] .offer-admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+
+section.view[data-view="admin"] .offer-editor-section{margin-top:18px}
+section.view[data-view="admin"] .offer-editor-section h4{margin:0 0 10px;font-size:14px;color:var(--ad-violet);text-transform:uppercase;letter-spacing:.06em}
+section.view[data-view="admin"] .offer-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+section.view[data-view="admin"] .offer-editor-grid .full{grid-column:1/-1}
+section.view[data-view="admin"] .offer-editor input,
+section.view[data-view="admin"] .offer-editor select,
+section.view[data-view="admin"] .offer-editor textarea{background:var(--ad-card-2);border:1px solid var(--ad-line);color:var(--ad-text);border-radius:12px;padding:11px 12px;width:100%}
+section.view[data-view="admin"] .offer-editor-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+section.view[data-view="admin"] .offer-editor-actions{display:flex;gap:10px}
+section.view[data-view="admin"] .offer-editor-actions button{border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+section.view[data-view="admin"] #offerSaveBtn{background:linear-gradient(135deg,var(--ad-green),#13b56a);color:#04140b;border:0}
+section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin"] #offerEditorClose{background:transparent;color:var(--ad-muted);border:1px solid var(--ad-line)}
+
+@media (max-width:720px){
+  section.view[data-view="admin"] .section-head{padding:18px;border-radius:18px}
+  section.view[data-view="admin"] .head-actions{width:100%}
+  section.view[data-view="admin"] .head-actions button{width:100%}
+  section.view[data-view="admin"] #adminStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  section.view[data-view="admin"] .stat-card b{font-size:26px}
+  section.view[data-view="admin"] .offer-editor-grid{grid-template-columns:1fr}
+  section.view[data-view="admin"] .admin-order button{flex:1 1 auto;margin:6px 0 0}
+  section.view[data-view="admin"] .offer-admin-toolbar #adminNewOffer{width:100%}
+}
+</style>
 </head>
 <body class="landing-mode">
 <div class="lp-progress" aria-hidden="true"></div>
@@ -3210,6 +3335,67 @@ input:focus,select:focus,textarea:focus{border-color:rgba(158,220,255,.55)!impor
   </section>
 
   <!-- ABORDADAS -->
+<section class="view" data-view="admin">
+  <div class="section-head">
+    <div><span class="eyebrow">Administração</span><h1>Painel administrativo</h1><p class="sub">Gerencie pagamentos e ofertas em um só lugar, sem alterar o catálogo de planos.</p></div>
+    <div class="head-actions"><button class="secondary" type="button" id="adminRefreshBtn">Atualizar</button></div>
+  </div>
+  <div id="adminGuard" class="empty">Área restrita.</div>
+  <div id="adminContent" class="hidden">
+    <div class="admin-tabs" role="tablist" aria-label="Seções administrativas">
+      <button type="button" id="adminTabOrders" class="active" data-admin-tab="orders" role="tab" aria-selected="true"><span>▤</span> Pagamentos</button>
+      <button type="button" id="adminTabOffers" data-admin-tab="offers" role="tab" aria-selected="false"><span>✦</span> Ofertas inteligentes</button>
+    </div>
+    <section class="admin-panel" id="adminPanelOrders" role="tabpanel">
+      <div class="stats-grid" id="adminStats"></div>
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><b>Pedidos de pagamento</b><span>Somente pedidos do Supabase</span></div></div>
+        <div id="adminOrdersList" class="stack"></div>
+      </div>
+    </section>
+    <section class="admin-panel hidden" id="adminPanelOffers" role="tabpanel">
+      <div class="offer-admin-intro">
+        <div><h2>Central de ofertas</h2><p>Crie uma comunicação, escolha um plano que já existe e defina onde e para quem ela aparece. Os preços e os limites continuam vindo do cadastro oficial dos planos.</p></div>
+        <span class="offer-meta-chip">Planos oficiais · sem duplicação</span>
+      </div>
+      <div class="offer-admin-toolbar">
+        <small>Você pode editar, pausar ou excluir qualquer oferta. Uma oferta só aparece para o público quando estiver ativa e dentro do período definido.</small>
+        <button type="button" class="primary" id="adminNewOffer">＋ Nova oferta</button>
+      </div>
+      <div id="adminOfferStatus" class="offer-admin-status" aria-live="polite"></div>
+      <div class="offer-editor hidden" id="offerEditorPanel">
+        <div class="offer-editor-head"><div><h3 id="offerEditorTitle">Criar oferta</h3><p>Preencha os campos abaixo. Você pode mudar tudo depois.</p></div><button type="button" class="secondary" id="offerEditorClose" aria-label="Fechar editor">✕ Fechar</button></div>
+        <form id="offerEditorForm">
+          <input type="hidden" id="offerId">
+          <div class="offer-editor-section"><h4>1. Conteúdo da oferta</h4><div class="offer-editor-grid">
+            <div class="field full"><label for="offerTitle">Título que o cliente verá *</label><input id="offerTitle" required maxlength="90" placeholder="Ex.: Dê o próximo passo na sua prospecção"></div>
+            <div class="field full"><label for="offerDescription">Mensagem da oferta *</label><textarea id="offerDescription" required maxlength="280" placeholder="Explique de forma simples o benefício do plano."></textarea></div>
+            <div class="field"><label for="offerCta">Texto do botão</label><input id="offerCta" maxlength="32" value="Conhecer plano" placeholder="Conhecer plano"></div>
+            <div class="field"><label for="offerImage">Imagem (URL https, opcional)</label><input id="offerImage" type="url" inputmode="url" placeholder="https://..."></div>
+          </div></div>
+          <div class="offer-editor-section"><h4>2. Plano e público</h4><div class="offer-editor-grid">
+            <div class="field"><label for="offerPlan">Qual plano esta oferta divulga? *</label><select id="offerPlan" required></select></div>
+            <div class="field"><label for="offerAudience">Para quem mostrar?</label><select id="offerAudience"><option value="all">Todos os usuários</option></select></div>
+            <p class="offer-help">O destino do botão é sempre o plano escolhido acima. Não é possível criar um plano novo, mudar preço ou alterar limites por esta tela.</p>
+            <div class="offer-price-note full" id="offerPlanPriceNote">O preço atual será carregado do cadastro do plano selecionado.</div>
+          </div></div>
+          <div class="offer-editor-section"><h4>3. Exibição e período</h4><div class="offer-editor-grid">
+            <div class="field"><label for="offerDisplayType">Formato da oferta</label><select id="offerDisplayType"><option value="card">Card discreto no dashboard</option><option value="toast">Aviso flutuante discreto</option><option value="modal">Janela de oferta especial</option></select></div>
+            <div class="field"><label for="offerCooldown">Intervalo antes de mostrar novamente</label><select id="offerCooldown"><option value="3">A cada 3 dias</option><option value="5">A cada 5 dias</option><option value="7" selected>A cada 7 dias</option><option value="14">A cada 14 dias</option><option value="30">A cada 30 dias</option></select></div>
+            <div class="field"><label for="offerStartsAt">Início (opcional)</label><input id="offerStartsAt" type="date"></div>
+            <div class="field"><label for="offerEndsAt">Encerramento (opcional)</label><input id="offerEndsAt" type="date"></div>
+          </div></div>
+          <div class="offer-editor-bottom">
+            <label class="offer-active-check"><input id="offerIsActive" type="checkbox" checked> Publicar esta oferta quando salvar</label>
+            <div class="offer-editor-actions"><button type="button" class="secondary" id="offerEditorCancel">Cancelar</button><button type="submit" class="primary" id="offerSaveBtn">Salvar oferta</button></div>
+          </div>
+        </form>
+      </div>
+      <div class="offer-list-head"><h3>Ofertas cadastradas</h3><span class="offer-meta-chip" id="offerCount">0 ofertas</span></div>
+      <div class="offer-admin-list" id="adminOffersList"><div class="offer-empty">Carregando suas ofertas…</div></div>
+    </section>
+  </div>
+</section>
   <section class="view" data-view="abordadas">
     <div class="viewhead"><div><h1>Empresas abordadas</h1><p>Organizadas por etapa da conversa.</p></div></div>
     <div class="toolbar"><input type="text" id="ab_search" placeholder="Buscar nas abordadas..."></div>
@@ -3508,67 +3694,6 @@ input:focus,select:focus,textarea:focus{border-color:rgba(158,220,255,.55)!impor
 
 
 <!-- ADMIN VIEW -->
-<section class="view" data-view="admin">
-  <div class="section-head">
-    <div><span class="eyebrow">Administração</span><h1>Painel administrativo</h1><p class="sub">Gerencie pagamentos e ofertas em um só lugar, sem alterar o catálogo de planos.</p></div>
-    <div class="head-actions"><button class="secondary" type="button" id="adminRefreshBtn">Atualizar</button></div>
-  </div>
-  <div id="adminGuard" class="empty">Área restrita.</div>
-  <div id="adminContent" class="hidden">
-    <div class="admin-tabs" role="tablist" aria-label="Seções administrativas">
-      <button type="button" id="adminTabOrders" class="active" data-admin-tab="orders" role="tab" aria-selected="true"><span>▤</span> Pagamentos</button>
-      <button type="button" id="adminTabOffers" data-admin-tab="offers" role="tab" aria-selected="false"><span>✦</span> Ofertas inteligentes</button>
-    </div>
-    <section class="admin-panel" id="adminPanelOrders" role="tabpanel">
-      <div class="stats-grid" id="adminStats"></div>
-      <div class="card" style="margin-top:16px">
-        <div class="card-head"><div><b>Pedidos de pagamento</b><span>Somente pedidos do Supabase</span></div></div>
-        <div id="adminOrdersList" class="stack"></div>
-      </div>
-    </section>
-    <section class="admin-panel hidden" id="adminPanelOffers" role="tabpanel">
-      <div class="offer-admin-intro">
-        <div><h2>Central de ofertas</h2><p>Crie uma comunicação, escolha um plano que já existe e defina onde e para quem ela aparece. Os preços e os limites continuam vindo do cadastro oficial dos planos.</p></div>
-        <span class="offer-meta-chip">Planos oficiais · sem duplicação</span>
-      </div>
-      <div class="offer-admin-toolbar">
-        <small>Você pode editar, pausar ou excluir qualquer oferta. Uma oferta só aparece para o público quando estiver ativa e dentro do período definido.</small>
-        <button type="button" class="primary" id="adminNewOffer">＋ Nova oferta</button>
-      </div>
-      <div id="adminOfferStatus" class="offer-admin-status" aria-live="polite"></div>
-      <div class="offer-editor hidden" id="offerEditorPanel">
-        <div class="offer-editor-head"><div><h3 id="offerEditorTitle">Criar oferta</h3><p>Preencha os campos abaixo. Você pode mudar tudo depois.</p></div><button type="button" class="secondary" id="offerEditorClose" aria-label="Fechar editor">✕ Fechar</button></div>
-        <form id="offerEditorForm">
-          <input type="hidden" id="offerId">
-          <div class="offer-editor-section"><h4>1. Conteúdo da oferta</h4><div class="offer-editor-grid">
-            <div class="field full"><label for="offerTitle">Título que o cliente verá *</label><input id="offerTitle" required maxlength="90" placeholder="Ex.: Dê o próximo passo na sua prospecção"></div>
-            <div class="field full"><label for="offerDescription">Mensagem da oferta *</label><textarea id="offerDescription" required maxlength="280" placeholder="Explique de forma simples o benefício do plano."></textarea></div>
-            <div class="field"><label for="offerCta">Texto do botão</label><input id="offerCta" maxlength="32" value="Conhecer plano" placeholder="Conhecer plano"></div>
-            <div class="field"><label for="offerImage">Imagem (URL https, opcional)</label><input id="offerImage" type="url" inputmode="url" placeholder="https://..."></div>
-          </div></div>
-          <div class="offer-editor-section"><h4>2. Plano e público</h4><div class="offer-editor-grid">
-            <div class="field"><label for="offerPlan">Qual plano esta oferta divulga? *</label><select id="offerPlan" required></select></div>
-            <div class="field"><label for="offerAudience">Para quem mostrar?</label><select id="offerAudience"><option value="all">Todos os usuários</option></select></div>
-            <p class="offer-help">O destino do botão é sempre o plano escolhido acima. Não é possível criar um plano novo, mudar preço ou alterar limites por esta tela.</p>
-            <div class="offer-price-note full" id="offerPlanPriceNote">O preço atual será carregado do cadastro do plano selecionado.</div>
-          </div></div>
-          <div class="offer-editor-section"><h4>3. Exibição e período</h4><div class="offer-editor-grid">
-            <div class="field"><label for="offerDisplayType">Formato da oferta</label><select id="offerDisplayType"><option value="card">Card discreto no dashboard</option><option value="toast">Aviso flutuante discreto</option><option value="modal">Janela de oferta especial</option></select></div>
-            <div class="field"><label for="offerCooldown">Intervalo antes de mostrar novamente</label><select id="offerCooldown"><option value="3">A cada 3 dias</option><option value="5">A cada 5 dias</option><option value="7" selected>A cada 7 dias</option><option value="14">A cada 14 dias</option><option value="30">A cada 30 dias</option></select></div>
-            <div class="field"><label for="offerStartsAt">Início (opcional)</label><input id="offerStartsAt" type="date"></div>
-            <div class="field"><label for="offerEndsAt">Encerramento (opcional)</label><input id="offerEndsAt" type="date"></div>
-          </div></div>
-          <div class="offer-editor-bottom">
-            <label class="offer-active-check"><input id="offerIsActive" type="checkbox" checked> Publicar esta oferta quando salvar</label>
-            <div class="offer-editor-actions"><button type="button" class="secondary" id="offerEditorCancel">Cancelar</button><button type="submit" class="primary" id="offerSaveBtn">Salvar oferta</button></div>
-          </div>
-        </form>
-      </div>
-      <div class="offer-list-head"><h3>Ofertas cadastradas</h3><span class="offer-meta-chip" id="offerCount">0 ofertas</span></div>
-      <div class="offer-admin-list" id="adminOffersList"><div class="offer-empty">Carregando suas ofertas…</div></div>
-    </section>
-  </div>
-</section>
 
 <!-- ADD/EDIT MODAL -->
 <div class="modal" id="modal">

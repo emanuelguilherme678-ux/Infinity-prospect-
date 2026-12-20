@@ -2895,11 +2895,76 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
   section.view[data-view="admin"] .offer-admin-toolbar #adminNewOffer{width:100%}
 }
 </style>
+<style id="login-plans-v2">
+/* ===== Planos: paleta clara por plano e CTAs com contraste ===== */
+.ip-plan-card.plan-free{--plan-accent:#cbd5e1;--plan-accent-soft:rgba(203,213,225,.10);--plan-accent-line:rgba(203,213,225,.32);--plan-glow:rgba(203,213,225,.08)}
+.ip-plan-card.plan-basico{--plan-accent:#38bdf8;--plan-accent-soft:rgba(56,189,248,.12);--plan-accent-line:rgba(56,189,248,.45);--plan-glow:rgba(56,189,248,.16)}
+.ip-plan-card.plan-pro{--plan-accent:#f22440;--plan-accent-soft:rgba(242,36,64,.14);--plan-accent-line:rgba(242,36,64,.55);--plan-glow:rgba(242,36,64,.20)}
+.ip-plan-card.plan-premium{--plan-accent:#facc15;--plan-accent-soft:rgba(250,204,21,.12);--plan-accent-line:rgba(250,204,21,.50);--plan-glow:rgba(250,204,21,.16)}
+.ip-plan-card.plan-free{background:#111216!important;border-color:rgba(203,213,225,.18)!important}
+.ip-plan-card.plan-basico{background:#0f1820!important;border-color:rgba(56,189,248,.34)!important}
+.ip-plan-card.plan-pro{background:#170b0f!important;border:1.5px solid rgba(242,36,64,.7)!important;box-shadow:0 22px 56px rgba(0,0,0,.5),0 0 0 1px rgba(242,36,64,.14)!important}
+.ip-plan-card.plan-pro::after{background:radial-gradient(circle,rgba(242,36,64,.18),transparent 72%)!important}
+.ip-plan-card.plan-premium{background:#16140c!important;border-color:rgba(250,204,21,.40)!important}
+.ip-plan-card.plan-pro .ip-plan-tag{background:rgba(242,36,64,.16)!important;border-color:rgba(242,36,64,.6)!important;color:#ff7a8a!important}
+.ip-plan-card.plan-premium .ip-plan-title,.ip-plan-card.plan-premium .ip-plan-price strong{color:#fff8d6!important}
+.ip-plan-card.plan-basico .ip-plan-price strong{color:#e0f4ff!important}
+.ip-plan-card.plan-pro .ip-plan-title,.ip-plan-card.plan-pro .ip-plan-price strong,.ip-plan-card.plan-pro .ip-plan-limit b{color:#ffffff!important;text-shadow:none!important}
+.ip-plan-card.plan-pro .ip-plan-position{color:#ff7a8a!important}
+.ip-plan-card.plan-pro:hover{transform:translateY(-6px)!important}
+.ip-plan-card .ip-plan-cta{width:100%;min-height:50px;border-radius:14px!important;font-size:15px!important;font-weight:800!important;letter-spacing:.1px;transition:filter .15s ease,transform .15s ease!important}
+.ip-plan-card .ip-plan-cta:not(:disabled):hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ip-plan-card.plan-free .ip-plan-cta:not(:disabled){background:transparent!important;border:1.5px solid rgba(226,232,240,.62)!important;color:#f8fafc!important;box-shadow:none!important}
+.ip-plan-card.plan-basico .ip-plan-cta:not(:disabled){background:#38bdf8!important;border-color:#38bdf8!important;color:#03121c!important;box-shadow:0 10px 24px rgba(56,189,248,.26)!important}
+.ip-plan-card.plan-pro .ip-plan-cta:not(:disabled){background:#f22440!important;border-color:#f22440!important;color:#ffffff!important;box-shadow:0 10px 26px rgba(242,36,64,.38)!important}
+.ip-plan-card.plan-premium .ip-plan-cta:not(:disabled){background:#facc15!important;border-color:#facc15!important;color:#161200!important;box-shadow:0 10px 24px rgba(250,204,21,.26)!important}
+.ip-plan-card .ip-plan-cta:disabled{background:rgba(255,255,255,.04)!important;border:1.5px dashed rgba(255,255,255,.22)!important;color:#9aa3ae!important;box-shadow:none!important;cursor:default}
+
+/* ===== Login: fundo próprio da marca (radar de prospecção) ===== */
+.auth-gate{background:#07070a!important;overflow:hidden}
+.auth-radar{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.auth-radar .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgba(242,36,64,.16);border-radius:50%}
+.auth-radar .r1{width:360px;height:360px}
+.auth-radar .r2{width:620px;height:620px;border-color:rgba(242,36,64,.10)}
+.auth-radar .r3{width:900px;height:900px;border-color:rgba(255,255,255,.05)}
+.auth-radar .sweep{position:absolute;left:50%;top:50%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,36,64,0) 0deg,rgba(242,36,64,.20) 34deg,rgba(242,36,64,0) 36deg);animation:authSweep 7s linear infinite}
+.auth-radar i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#f22440;box-shadow:0 0 12px rgba(242,36,64,.9);animation:authBlip 4.2s ease-in-out infinite}
+.auth-radar i:nth-of-type(2){animation-delay:1.1s}.auth-radar i:nth-of-type(3){animation-delay:2.3s}.auth-radar i:nth-of-type(4){animation-delay:.6s}.auth-radar i:nth-of-type(5){animation-delay:3.1s;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}
+@keyframes authSweep{to{transform:rotate(360deg)}}
+@keyframes authBlip{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.auth-gate .auth-card{position:relative;z-index:1;background:#101116!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important;padding:26px 24px 22px}
+.auth-gate .auth-card::before{display:block!important;content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border:0!important;border-radius:0 0 3px 3px;background:#f22440;box-shadow:none!important}
+.auth-gate .auth-card::after{display:none!important}
+.auth-brand{font-size:17px!important;letter-spacing:.4px}
+.auth-brand span{color:#f22440!important}
+.auth-title{font-size:26px!important;font-weight:800;letter-spacing:-.6px}
+.auth-sub{color:#9aa0aa!important}
+.auth-google{height:48px;border-radius:12px!important;border:1px solid #e5e7eb!important;background:#fff!important;color:#111!important;font-weight:700}
+.auth-divider span{color:#7d838e!important}
+.auth-field label{color:#c9ced6!important;font-weight:700}
+.auth-field input{background:#0b0c10!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;height:46px;color:#f4f5f7!important}
+.auth-field input:focus{border-color:#f22440!important;box-shadow:0 0 0 3px rgba(242,36,64,.18)!important;outline:none}
+.auth-pw{position:relative}
+.auth-pw input{width:100%;padding-right:50px!important}
+.auth-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#8d939d;cursor:pointer;padding:0}
+.auth-eye:hover{color:#fff;background:rgba(255,255,255,.07)}
+.auth-eye:focus-visible{outline:2px solid #f22440;outline-offset:1px}
+.auth-eye.is-on{color:#f22440}
+.auth-eye.is-on .eye-slash{opacity:0}
+#authSubmit{height:48px;border-radius:12px!important;background:#f22440!important;border:0!important;box-shadow:0 10px 24px rgba(242,36,64,.3)!important;color:#fff!important;font-weight:800;font-size:15px}
+#authSubmit:hover{filter:brightness(1.07)}
+.auth-security-note{color:#7d838e!important;border-top-color:rgba(255,255,255,.08)!important}
+.auth-switch{color:#ff7a8a!important}
+@media (prefers-reduced-motion:reduce){.auth-radar .sweep,.auth-radar i{animation:none!important}}
+@media (max-width:520px){.auth-radar .r3{width:640px;height:640px}.auth-radar .sweep{width:700px;height:700px;margin:-350px 0 0 -350px}.auth-gate .auth-card{padding:22px 18px 18px}}
+</style>
+
 </head>
 <body class="landing-mode">
 <div class="lp-progress" aria-hidden="true"></div>
 
 <div id="authGate" class="auth-gate hidden" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+  <div class="auth-radar" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="sweep"></span><i style="top:27%;left:63%"></i><i style="top:64%;left:24%"></i><i style="top:72%;left:68%"></i><i style="top:19%;left:31%"></i><i style="top:46%;left:84%"></i></div>
   <div class="auth-card">
     <button type="button" class="auth-close" id="authCloseBtn" aria-label="Fechar">×</button>
     <div class="auth-brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="12" r="1.6" fill="currentColor"/></svg>INFINITY <span>SITES</span></div>
@@ -2911,8 +2976,8 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
     <form id="authForm" class="auth-form" novalidate>
       <div class="auth-field hidden" id="authNameWrap"><label for="authName">Nome</label><input id="authName" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome"></div>
       <div class="auth-field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" required maxlength="160" placeholder="voce@exemplo.com"></div>
-      <div class="auth-field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="9" maxlength="128" placeholder="Mínimo de 9 caracteres"></div>
-      <div class="auth-field hidden" id="authPasswordConfirmWrap"><label for="authPasswordConfirm">Confirmar senha</label><input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="9" maxlength="128" placeholder="Repita sua senha"></div>
+      <div class="auth-field"><label for="authPassword">Senha</label><div class="auth-pw"><input id="authPassword" type="password" autocomplete="current-password" required minlength="9" maxlength="128" placeholder="Mínimo de 9 caracteres"><button type="button" class="auth-eye" data-eye="authPassword" aria-label="Mostrar senha" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path class="eye-slash" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>
+      <div class="auth-field hidden" id="authPasswordConfirmWrap"><label for="authPasswordConfirm">Confirmar senha</label><div class="auth-pw"><input id="authPasswordConfirm" type="password" autocomplete="new-password" minlength="9" maxlength="128" placeholder="Repita sua senha"><button type="button" class="auth-eye" data-eye="authPasswordConfirm" aria-label="Mostrar senha" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path class="eye-slash" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div>
       <button type="submit" class="primary" id="authSubmit">Entrar</button>
     </form>
     <div id="authMessage" class="auth-message info" aria-live="polite"></div>
@@ -6283,6 +6348,7 @@ document.getElementById("authGoogleBtn").addEventListener("click",async()=>{
 });
 document.getElementById("authCloseBtn").addEventListener("click",()=>authService.closeGate());
 document.getElementById("landingStartBtn")?.addEventListener("click",()=>setView("prospeccao"));
+document.querySelectorAll(".auth-eye").forEach(btn=>btn.addEventListener("click",()=>{const input=document.getElementById(btn.dataset.eye);if(!input)return;const show=input.type==="password";input.type=show?"text":"password";btn.setAttribute("aria-pressed",String(show));btn.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");btn.classList.toggle("is-on",show)}));
 document.getElementById("landingLoginBtn")?.addEventListener("click",()=>authService.openGate("Entre na sua conta para acessar seus recursos."));
 document.getElementById("floatingLoginBtn")?.addEventListener("click",()=>authService.openGate("Entre na sua conta para continuar."));
 
@@ -8847,7 +8913,7 @@ const PLAN_PRICES={free:0,basico:15.99,pro:26.99,premium:49.99};
 const PLAN_COPY={
  free:{fit:"Para conhecer a central e testar sua primeira rotina de prospecção.",position:"Comece sem custo e avance quando precisar de mais capacidade.",tag:"PONTO DE PARTIDA",renewal:"Sem cobrança mensal ou renovação automática."},
  basico:{fit:"Para quem está começando a prospectar com mais frequência.",position:"Mais buscas no mês e espaço para organizar até 250 empresas.",tag:"ROTINA INICIAL",renewal:"Assinatura mensal com renovação automática via Pix até o cancelamento."},
- pro:{fit:"Para manter uma rotina consistente de pesquisa e acompanhamento.",position:"Equilíbrio entre volume mensal, carteira salva e resultados por busca.",tag:"EQUILÍBRIO PARA CRESCER",renewal:"Assinatura mensal com renovação automática via Pix até o cancelamento."},
+ pro:{fit:"Para manter uma rotina consistente de pesquisa e acompanhamento.",position:"Equilíbrio entre volume mensal, carteira salva e resultados por busca.",tag:"EQUILÍBRIO",renewal:"Assinatura mensal com renovação automática via Pix até o cancelamento."},
  premium:{fit:"Para operações que precisam de mais capacidade para pesquisar e organizar empresas.",position:"Maior limite de empresas salvas e mais resultados em cada busca.",tag:"MAIOR CAPACIDADE",renewal:"Assinatura mensal com renovação automática via Pix até o cancelamento."}
 };
 function planCompareMarkup(){
@@ -8858,6 +8924,12 @@ function planCompareMarkup(){
  <tr><td>Resultados por busca</td>${PLAN_ORDER.map(k=>`<td>${PLANS[k].resultsPerSearch}</td>`).join("")}</tr>
  </tbody></table></div></details>`;
 }
+const PLAN_BENEFITS={
+ free:()=>["Acesso à central de prospecção","Organização dos leads salvos","Teste a central antes de assinar"],
+ basico:()=>["Tudo do Teste Gratuito",`${PLANS.basico.searches} buscas por mês`,`Até ${PLANS.basico.companies.toLocaleString("pt-BR")} empresas salvas`],
+ pro:()=>["Tudo do Básico",`${PLANS.pro.searches} buscas por mês`,`Até ${PLANS.pro.companies.toLocaleString("pt-BR")} empresas salvas`,`${PLANS.pro.resultsPerSearch} resultados em cada busca`],
+ premium:()=>["Tudo do Pro",`${PLANS.premium.searches} buscas por mês`,`Até ${PLANS.premium.companies.toLocaleString("pt-BR")} empresas salvas`,`${PLANS.premium.resultsPerSearch} resultados por busca, o máximo`]
+};
 function planCardMarkup(k,{mode="public",currentKey="free",pending=false}={}){
  const p=PLANS[k],price=PLAN_PRICES[k],copy=PLAN_COPY[k];
  const idx=PLAN_ORDER.indexOf(k),curIdx=PLAN_ORDER.indexOf(currentKey),free=k==="free";
@@ -8872,9 +8944,7 @@ function planCardMarkup(k,{mode="public",currentKey="free",pending=false}={}){
  else if(free)button=`<button type="button" class="ip-plan-cta ${k==="pro"?"is-primary":""}" data-free-plan="1">Começar grátis <span aria-hidden="true">→</span></button>`;
  else button=`<button type="button" class="ip-plan-cta ${k==="pro"||k==="premium"?"is-primary":""}" data-buy="${k}">Escolher ${esc(p.name)} <span aria-hidden="true">→</span></button>`;
  const priceText=free?"R$ 0,00":brl(price);
- const includes=free
-  ?["Acesso à central de prospecção","Organização dos leads salvos"]
-  :["Acesso à central de prospecção","Organização dos leads salvos"];
+ const includes=PLAN_BENEFITS[k]();
  return `<article class="ip-plan-card plan-${k} ${k==="pro"?"is-featured":""} ${isCurrent?"is-current":""}" data-plan-card="${k}">
   <div class="ip-plan-card-top"><span class="ip-plan-index">PLANO 0${idx+1} / 04</span><span class="ip-plan-tag ${tagClass}">${esc(tag)}</span></div>
   <h3 class="ip-plan-title">${esc(p.name)}</h3>

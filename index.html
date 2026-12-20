@@ -2959,10 +2959,61 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
 @media (max-width:520px){.auth-radar .r3{width:640px;height:640px}.auth-radar .sweep{width:700px;height:700px;margin:-350px 0 0 -350px}.auth-gate .auth-card{padding:22px 18px 18px}}
 </style>
 
+<style id="login-intro-v1">
+/* Preenchimento automático do navegador: mantém o tema escuro */
+.auth-field input:-webkit-autofill,.auth-field input:-webkit-autofill:hover,.auth-field input:-webkit-autofill:focus{-webkit-text-fill-color:#f4f5f7!important;caret-color:#f4f5f7;box-shadow:0 0 0 1000px #0b0c10 inset!important;-webkit-box-shadow:0 0 0 1000px #0b0c10 inset!important;transition:background-color 9999s ease-in-out 0s}
+
+/* ===== Tela de entrada da marca (aparece por ~2,5 s após o login) ===== */
+.brand-intro{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#07070a;overflow:hidden;opacity:1;transition:opacity .45s ease,visibility .45s;color:#f4f5f7}
+.brand-intro.hidden{display:none}
+.brand-intro.is-out{opacity:0;visibility:hidden}
+.bi-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 70%);mask-image:radial-gradient(circle at 50% 42%,#000 0%,transparent 70%)}
+.bi-stage{position:relative;width:min(340px,80vw);height:min(340px,80vw);display:grid;place-items:center}
+.bi-ring{position:absolute;inset:0;border:1px solid rgba(242,36,64,.30);border-radius:50%;opacity:0;animation:biRingIn .7s ease .05s forwards}
+.bi-ring.b{inset:-22%;border-color:rgba(242,36,64,.14);animation-delay:.2s}
+.bi-ring.c{inset:-44%;border-color:rgba(255,255,255,.06);animation-delay:.35s}
+.bi-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,36,64,0) 0deg,rgba(242,36,64,.42) 52deg,rgba(242,36,64,0) 54deg);opacity:0;animation:biSweep 1.9s cubic-bezier(.5,.1,.3,1) .25s forwards,biSweepOut .4s ease 2.05s forwards}
+.bi-stage i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#f22440;box-shadow:0 0 14px rgba(242,36,64,.95);opacity:0;animation:biDot .9s ease forwards}
+.bi-stage i:nth-of-type(1){top:24%;left:66%;animation-delay:.55s}
+.bi-stage i:nth-of-type(2){top:40%;left:22%;animation-delay:.95s}
+.bi-stage i:nth-of-type(3){top:78%;left:70%;animation-delay:1.25s;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.85)}
+.bi-stage i:nth-of-type(4){top:28%;left:32%;animation-delay:1.45s}
+.bi-stage i:nth-of-type(5){top:50%;left:84%;animation-delay:1.7s}
+.bi-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:1}
+.bi-mark{width:70px;height:70px;overflow:visible}
+.bi-mark path{stroke:#f22440;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:biDraw .8s ease .7s forwards}
+.bi-mark circle{fill:#f22440;opacity:0;animation:biFade .3s ease 1.35s forwards}
+.bi-word{font-family:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:800;font-size:22px;letter-spacing:.32em;text-transform:uppercase;opacity:0;transform:translateY(8px);animation:biRise .55s ease 1.1s forwards;white-space:nowrap}
+.bi-word span{color:#f22440}
+.bi-status{position:absolute;bottom:max(44px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7d838e;z-index:1}
+.bi-status b{display:inline-block;min-width:1ch;color:#ff7a8a;font-weight:700}
+.bi-bar{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:50%;width:min(220px,60vw);height:2px;margin-left:calc(min(220px,60vw) / -2);background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.bi-bar::after{content:"";display:block;height:100%;width:100%;background:linear-gradient(90deg,transparent,#f22440,transparent);transform:translateX(-100%);animation:biBar 2.2s ease .3s forwards}
+@keyframes biRingIn{to{opacity:1}}
+@keyframes biSweep{from{opacity:1;transform:rotate(0)}to{opacity:1;transform:rotate(430deg)}}
+@keyframes biSweepOut{to{opacity:0}}
+@keyframes biDot{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.5)}100%{opacity:.95;transform:scale(1)}}
+@keyframes biDraw{to{stroke-dashoffset:0}}
+@keyframes biFade{to{opacity:1}}
+@keyframes biRise{to{opacity:1;transform:none}}
+@keyframes biBar{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.brand-intro *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+</style>
+
 </head>
 <body class="landing-mode">
 <div class="lp-progress" aria-hidden="true"></div>
 
+<div id="brandIntro" class="brand-intro hidden" role="status" aria-live="polite" aria-label="Preparando sua central">
+  <div class="bi-grid" aria-hidden="true"></div>
+  <div class="bi-stage" aria-hidden="true"><span class="bi-ring"></span><span class="bi-ring b"></span><span class="bi-ring c"></span><span class="bi-sweep"></span><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="bi-logo" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)">
+    <svg class="bi-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8"/><circle cx="4" cy="12" r="1.6"/></svg>
+    <div class="bi-word">Infinity <span>Sites</span></div>
+  </div>
+  <div class="bi-status" id="biStatus">Preparando sua central</div>
+  <div class="bi-bar" aria-hidden="true"></div>
+</div>
 <div id="authGate" class="auth-gate hidden" aria-modal="true" role="dialog" aria-labelledby="authTitle">
   <div class="auth-radar" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="sweep"></span><i style="top:27%;left:63%"></i><i style="top:64%;left:24%"></i><i style="top:72%;left:68%"></i><i style="top:19%;left:31%"></i><i style="top:46%;left:84%"></i></div>
   <div class="auth-card">
@@ -6339,7 +6390,7 @@ const authService={
 };
 
 document.getElementById("authSwitchMode").addEventListener("click",()=>{authMode=authMode==="login"?"signup":"login";authService.renderMode();authService.setMessage("")});
-document.getElementById("authForm").addEventListener("submit",async e=>{e.preventDefault();const form=document.getElementById("authForm");if(!form.reportValidity())return;const email=document.getElementById("authEmail").value.trim().toLowerCase();const password=document.getElementById("authPassword").value;const confirm=document.getElementById("authPasswordConfirm")?.value||"";const name=document.getElementById("authName").value.trim();const locked=authLockRemaining(email);if(locked>0){authService.setMessage("Muitas tentativas. Tente novamente em "+Math.ceil(locked/60000)+" min.","error");return}if(password.length<AUTH_POLICY.minPassword){authService.setMessage("A senha precisa ter pelo menos 9 caracteres.","error");return}if(authMode==="signup"&&!name){authService.setMessage("Informe seu nome.","error");return}if(authMode==="signup"&&password!==confirm){authService.setMessage("As senhas não coincidem.","error");return}const btn=document.getElementById("authSubmit");btn.disabled=true;btn.setAttribute("aria-busy","true");btn.textContent=authMode==="signup"?"Criando...":"Entrando...";authService.setMessage("");let result;try{result=authMode==="signup"?await authService.signUp(name,email,password):await authService.signIn(email,password)}catch{result={ok:false,message:"Não foi possível concluir a autenticação."}}finally{btn.disabled=false;btn.removeAttribute("aria-busy");authService.renderMode()}if(!result.ok){if(result.authFailure){const st=authRegisterFailure(email);if(st.lockedUntil)authService.setMessage("Muitas tentativas. Acesso bloqueado por 15 minutos.","error");else authService.setMessage(result.message,"error")}else authService.setMessage(result.message,"error");return}if(result.needsConfirmation){authService.setMessage("Conta criada. Confirme seu e-mail para concluir o acesso.","success");return}authService.setMessage("Acesso autorizado.","success");authService.closeGate();});
+document.getElementById("authForm").addEventListener("submit",async e=>{e.preventDefault();const form=document.getElementById("authForm");if(!form.reportValidity())return;const email=document.getElementById("authEmail").value.trim().toLowerCase();const password=document.getElementById("authPassword").value;const confirm=document.getElementById("authPasswordConfirm")?.value||"";const name=document.getElementById("authName").value.trim();const locked=authLockRemaining(email);if(locked>0){authService.setMessage("Muitas tentativas. Tente novamente em "+Math.ceil(locked/60000)+" min.","error");return}if(password.length<AUTH_POLICY.minPassword){authService.setMessage("A senha precisa ter pelo menos 9 caracteres.","error");return}if(authMode==="signup"&&!name){authService.setMessage("Informe seu nome.","error");return}if(authMode==="signup"&&password!==confirm){authService.setMessage("As senhas não coincidem.","error");return}const btn=document.getElementById("authSubmit");btn.disabled=true;btn.setAttribute("aria-busy","true");btn.textContent=authMode==="signup"?"Criando...":"Entrando...";authService.setMessage("");let result;try{result=authMode==="signup"?await authService.signUp(name,email,password):await authService.signIn(email,password)}catch{result={ok:false,message:"Não foi possível concluir a autenticação."}}finally{btn.disabled=false;btn.removeAttribute("aria-busy");authService.renderMode()}if(!result.ok){if(result.authFailure){const st=authRegisterFailure(email);if(st.lockedUntil)authService.setMessage("Muitas tentativas. Acesso bloqueado por 15 minutos.","error");else authService.setMessage(result.message,"error")}else authService.setMessage(result.message,"error");return}if(result.needsConfirmation){authService.setMessage("Conta criada. Confirme seu e-mail para concluir o acesso.","success");return}authService.setMessage("Acesso autorizado.","success");authService.closeGate();playBrandIntro();});
 document.getElementById("sfAuthBtn").addEventListener("click",()=>authService.signOut());
 document.getElementById("authGoogleBtn").addEventListener("click",async()=>{
  const btn=document.getElementById("authGoogleBtn");btn.disabled=true;btn.style.opacity=".65";authService.setMessage("Abrindo o login do Google...","info");
@@ -6348,6 +6399,7 @@ document.getElementById("authGoogleBtn").addEventListener("click",async()=>{
 });
 document.getElementById("authCloseBtn").addEventListener("click",()=>authService.closeGate());
 document.getElementById("landingStartBtn")?.addEventListener("click",()=>setView("prospeccao"));
+function playBrandIntro(){const el=document.getElementById("brandIntro");if(!el)return;const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;clearTimeout(window._biT1);clearTimeout(window._biT2);clearTimeout(window._biT3);el.classList.remove("hidden","is-out");void el.offsetWidth;const st=document.getElementById("biStatus");if(st)st.textContent="Varrendo sua região";const steps=reduce?[]:[[900,"Organizando oportunidades"],[1700,"Central pronta"]];steps.forEach(([ms,t])=>{window._biT3=setTimeout(()=>{if(st)st.textContent=t},ms)});const total=reduce?700:2500;window._biT1=setTimeout(()=>{el.classList.add("is-out");window._biT2=setTimeout(()=>el.classList.add("hidden"),480)},total)}
 document.querySelectorAll(".auth-eye").forEach(btn=>btn.addEventListener("click",()=>{const input=document.getElementById(btn.dataset.eye);if(!input)return;const show=input.type==="password";input.type=show?"text":"password";btn.setAttribute("aria-pressed",String(show));btn.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");btn.classList.toggle("is-on",show)}));
 document.getElementById("landingLoginBtn")?.addEventListener("click",()=>authService.openGate("Entre na sua conta para acessar seus recursos."));
 document.getElementById("floatingLoginBtn")?.addEventListener("click",()=>authService.openGate("Entre na sua conta para continuar."));

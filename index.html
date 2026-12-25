@@ -7269,9 +7269,17 @@ body .app-dock{display:none!important;visibility:hidden!important;pointer-events
 };
 
 const geoapifyService={
+ async request(kind,params,apiKey,signal){
+  if(apiKey==="__server__"){
+   const session=await authService.getValidSession();
+   if(!session?.access_token){const e=new Error("sem_sessao");e.status=401;throw e}
+   return fetch("/api/geoapify",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({kind,...params}),signal});
+  }
+  if(kind==="geocode")return fetch(GEOAPIFY_GEOCODE_ENDPOINT+"?text="+encodeURIComponent(params.text)+"&format=json&apiKey="+encodeURIComponent(apiKey),{signal});
+  return fetch(GEOAPIFY_PLACES_ENDPOINT+"?categories="+encodeURIComponent(params.categories)+"&filter=circle:"+params.lon+","+params.lat+",6000&limit="+Math.min(params.limit||50,100)+"&apiKey="+encodeURIComponent(apiKey),{signal});
+ },
  async geocodeCity(cidade,apiKey){
-  const url=GEOAPIFY_GEOCODE_ENDPOINT+"?text="+encodeURIComponent(cidade+", Brasil")+"&format=json&apiKey="+encodeURIComponent(apiKey);
-  const res=await fetch(url);
+  const res=await this.request("geocode",{text:cidade+", Brasil"},apiKey);
   if(!res.ok){const err=new Error("geocode_http_"+res.status);err.status=res.status;throw err}
   const data=await res.json();
   const first=data.results&&data.results[0];
@@ -7300,8 +7308,7 @@ const geoapifyService={
   if(!pos){clearTimeout(timeoutId);return {ok:false,message:"Cidade não encontrada. Tente outro formato (ex.: 'Natal, RN')."}}
   try{
    const categories=guessCategory(nicho);
-   const url=GEOAPIFY_PLACES_ENDPOINT+"?categories="+encodeURIComponent(categories)+"&filter=circle:"+pos.lon+","+pos.lat+",6000&limit="+Math.min(limit||50,100)+"&apiKey="+encodeURIComponent(apiKey);
-   const res=await fetch(url,{signal:controller.signal});
+   const res=await this.request("places",{categories,lon:pos.lon,lat:pos.lat,limit:Math.min(limit||50,100)},apiKey,controller.signal);
    clearTimeout(timeoutId);
    if(!res.ok){
     const map={400:"Requisição inválida.",401:"Chave de API inválida.",403:"Acesso negado — confira a chave no painel da Geoapify.",429:"Limite de requisições atingido (429)."};
@@ -7411,9 +7418,10 @@ const apiService={
  async testConnection(){
   const cfg=this.getConfig();
   if(cfg.provider==="geoapify"){
-   if(!cfg.apiKey)return {ok:false,message:"Informe a API Key da Geoapify antes de testar."};
+   const geoKey=cfg.apiKey||(SUPABASE_READY&&authUser?"__server__":"");
+   if(!geoKey)return {ok:false,message:"Entre na sua conta para testar a Geoapify."};
    try{
-    const pos=await geoapifyService.geocodeCity("São Paulo",cfg.apiKey);
+    const pos=await geoapifyService.geocodeCity("São Paulo",geoKey);
     if(pos){cfg.lastSync=new Date().toISOString();this.setConfig(cfg);return {ok:true,message:"Conexão com a Geoapify funcionando (geocodificação de teste OK)."}}
     return {ok:false,message:"A Geoapify respondeu, mas não encontrou o resultado de teste — pode ser instabilidade temporária."};
    }catch(e){
@@ -7477,7 +7485,7 @@ const apiService={
   if(!cfg.enabled){
    return {ok:false,message:"API desativada — ative em Configurações → Integrações/API."};
   }
-  if(cfg.provider==="geoapify")return await geoapifyService.search((filtros&&filtros.nicho)||"",(filtros&&filtros.cidade)||"",cfg.apiKey,(filtros&&filtros.pageSize)||30);
+  if(cfg.provider==="geoapify")return await geoapifyService.search((filtros&&filtros.nicho)||"",(filtros&&filtros.cidade)||"",cfg.apiKey||(SUPABASE_READY&&authUser?"__server__":""),(filtros&&filtros.pageSize)||30);
   if(cfg.provider==="here")return await hereService.search((filtros&&filtros.nicho)||"",(filtros&&filtros.cidade)||"",cfg.apiKey,(filtros&&filtros.pageSize)||15);
   if(cfg.provider==="google_places")return await googlePlacesService.search((filtros&&filtros.query)||"",{includeRating:cfg.includeRating,pageSize:(filtros&&filtros.pageSize)||10});
   if(!cfg.baseUrl)return {ok:false,message:"Nenhuma API configurada — modo local ativo. Ative e configure em Configurações → Integrações/API."};

@@ -130,12 +130,12 @@ async function validateSupabaseToken(token) {
   }
 }
 
-async function searchTavily(query) {
+async function searchTavily(query, maxResults = MAX_TAVILY_RESULTS, timeoutMs = 25000) {
   const key = String(process.env.TAVILY_API_KEY || '');
   if (!key) return { ok: false, status: 500, message: 'TAVILY_API_KEY não configurada na Vercel.' };
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const r = await fetch('https://api.tavily.com/search', {
       method: 'POST',
@@ -147,7 +147,7 @@ async function searchTavily(query) {
         query,
         search_depth: 'fast',
         topic: 'general',
-        max_results: MAX_TAVILY_RESULTS,
+        max_results: maxResults,
         include_images: true,
         include_image_descriptions: true,
         include_favicon: true,
@@ -249,6 +249,118 @@ function normalizeResults(payload, niche, city) {
   return normalized.slice(0, MAX_CLIENT_RESULTS);
 }
 
+const GEOAPIFY_GEOCODE_ENDPOINT = 'https://api.geoapify.com/v1/geocode/search';
+const GEOAPIFY_PLACES_ENDPOINT = 'https://api.geoapify.com/v2/places';
+const DEFAULT_GEO_CATEGORIES = 'commercial,catering,service,healthcare,leisure,office';
+
+async function fetchJson(url, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const r = await fetch(url, { signal: controller.signal });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// Geoapify encontra as empresas (lista, endereço, telefone e site quando existirem).
+async function findWithGeoapify(cidade, categories) {
+  const key = String(process.env.GEOAPIFY_API_KEY || '');
+  if (!key) return [];
+  const geo = await fetchJson(`${GEOAPIFY_GEOCODE_ENDPOINT}?text=${encodeURIComponent(`${cidade}, Brasil`)}&format=json&apiKey=${encodeURIComponent(key)}`);
+  const first = geo?.results?.[0];
+  if (!first) return [];
+  const cats = clean(categories, 200) || DEFAULT_GEO_CATEGORIES;
+  const places = await fetchJson(`${GEOAPIFY_PLACES_ENDPOINT}?categories=${encodeURIComponent(cats)}&filter=circle:${first.lon},${first.lat},6000&limit=30&apiKey=${encodeURIComponent(key)}`);
+  const features = Array.isArray(places?.features) ? places.features : [];
+  const seen = new Set();
+  const companies = [];
+  for (const f of features) {
+    const p = f.properties || {};
+    const name = clean(p.name || '', 140);
+    if (!name) continue;
+    const raw = p.datasource?.raw || {};
+    const phone = clean(p.contact?.phone || raw.phone || raw['contact:phone'] || raw['phone:BR'] || '', 40);
+    const website = clean(p.website || raw.website || raw['contact:website'] || '', 300);
+    const key2 = `${name.toLowerCase()}|${clean(p.formatted || '', 120).toLowerCase()}`;
+    if (seen.has(key2)) continue;
+    seen.add(key2);
+    companies.push({
+      name,
+      address: clean(p.formatted || p.address_line2 || '', 200),
+      phone,
+      website: /^https?:\/\//i.test(website) ? website : '',
+      categories: Array.isArray(p.categories) ? p.categories.join(', ') : '',
+    });
+  }
+  return companies;
+}
+
+// Tavily complementa cada empresa: imagem e, se faltar, um site.
+async function enrichWithTavily(company, cidade) {
+  const result = await searchTavily(clean(`${company.name} ${cidade} Brasil`, 200), 3, 12000);
+  if (!result.ok) return { image: '', imageDescription: '', site: company.website, sourceUrl: '', sourceTitle: '', favicon: '' };
+  const images = Array.isArray(result.data?.images) ? result.data.images : [];
+  const matched = images.find((img) => imageMatchesCompany(img, company.name)) || null;
+  const hits = Array.isArray(result.data?.results) ? result.data.results : [];
+  const best = hits.find((h) => {
+    const host = hostOf(h?.url);
+    return host && !isSocialHost(host) && !isDirectoryHost(host);
+  }) || null;
+  return {
+    image: matched?.url || '',
+    imageDescription: matched?.description || matched?.title || '',
+    site: company.website || (best ? clean(best.url, 500) : ''),
+    sourceUrl: best ? clean(best.url, 500) : '',
+    sourceTitle: best ? clean(best.title, 160) : '',
+    favicon: best?.favicon || '',
+  };
+}
+
+async function buildGeoResults(cidade, nicho, categories) {
+  const companies = (await findWithGeoapify(cidade, categories)).slice(0, MAX_CLIENT_RESULTS);
+  if (!companies.length) return null;
+  const enriched = await Promise.all(companies.map((c) => enrichWithTavily(c, cidade)));
+  return companies.map((c, i) => {
+    const e = enriched[i];
+    const site = e.site;
+    const host = hostOf(site);
+    const social = isSocialHost(host);
+    const siteType = !site ? 'none' : social ? 'social' : isDirectoryHost(host) ? 'directory' : 'site';
+    const mapsQuery = encodeURIComponent([c.name, c.address, cidade, 'Brasil'].filter(Boolean).join(', '));
+    const phoneDigits = c.phone.replace(/\D/g, '');
+    return {
+      name: c.name,
+      address: c.address,
+      tel: c.phone,
+      phone: phoneDigits,
+      instagram: '',
+      site,
+      siteType,
+      status: 'found',
+      nicho: clean(nicho, 100),
+      cidade: clean(cidade, 100),
+      estado: '',
+      maps: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
+      rating: null,
+      reviews: null,
+      context: c.categories,
+      sourceUrl: e.sourceUrl,
+      sourceTitle: e.sourceTitle,
+      image: e.image,
+      imageDescription: e.imageDescription,
+      favicon: e.favicon,
+      relevance: 0,
+      businessScore: 0,
+      source: 'geoapify',
+    };
+  });
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -284,9 +396,17 @@ export default async function handler(req, res) {
     MAX_QUERY_CHARS
   );
 
+  // 1) Geoapify encontra as empresas; 2) Tavily complementa imagem e site.
+  // Se a Geoapify não estiver configurada ou não achar nada, usa só a Tavily, como antes.
+  const categories = clean(body.categories, 200);
+  const geoData = await buildGeoResults(cidade, nicho, categories);
+  if (geoData && geoData.length) {
+    return json(res, 200, { ok: true, data: geoData, meta: { count: geoData.length, source: 'geoapify', authenticatedUser: !!authResult.user?.id } });
+  }
+
   const result = await searchTavily(query);
   if (!result.ok) return json(res, result.status, { ok: false, message: result.message });
 
   const data = normalizeResults(result.data, nicho, cidade);
-  return json(res, 200, { ok: true, data, meta: { count: data.length, authenticatedUser: !!authResult.user?.id } });
+  return json(res, 200, { ok: true, data, meta: { count: data.length, source: 'tavily', authenticatedUser: !!authResult.user?.id } });
 }

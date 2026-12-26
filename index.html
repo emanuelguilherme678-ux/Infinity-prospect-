@@ -7471,7 +7471,7 @@ const apiService={
    try{
     const session=await authService.getValidSession();
     if(!session?.access_token)return {ok:false,message:"Sessão expirada. Entre novamente."};
-    const request=(token)=>fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({nicho:(filtros&&filtros.nicho)||"",cidade:(filtros&&filtros.cidade)||"",servico:(filtros&&filtros.servico)||"",query:(filtros&&filtros.query)||""})});
+    const request=(token)=>fetch(BACKEND_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({nicho:(filtros&&filtros.nicho)||"",cidade:(filtros&&filtros.cidade)||"",servico:(filtros&&filtros.servico)||"",query:(filtros&&filtros.query)||"",categories:guessCategory((filtros&&filtros.nicho)||"")})});
     let res=await request(session.access_token);
     if(res.status===401){const refreshed=await supabaseClient.auth.refreshSession();if(!refreshed?.data?.session)return {ok:false,message:"Sessão expirada. Entre novamente."};authSession=refreshed.data.session;authUser=refreshed.data.session.user;res=await request(authSession.access_token)}
     const data=await res.json().catch(()=>({}));

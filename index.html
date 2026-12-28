@@ -6365,7 +6365,7 @@ var qrcode = function() {
 const SUPABASE_CONFIG={url:"https://bzpqsyjsnqcsseswtsvu.supabase.co",publishableKey:"sb_publishable_deuB8cNEoB5re7_hqxvnXw_tiVpJ7L8",requireAuth:false};
 const SUPABASE_READY=!!(SUPABASE_CONFIG.url&&SUPABASE_CONFIG.publishableKey&&window.supabase?.createClient);
 try{localStorage.removeItem("sb-bzpqsyjsnqcsseswtsvu-auth-token")}catch{}
-const supabaseClient=SUPABASE_READY?window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.publishableKey,{auth:{autoRefreshToken:true,persistSession:true,storage:window.sessionStorage,storageKey:"infinity-auth-session-v2",detectSessionInUrl:true,flowType:"pkce"}}):null;
+const supabaseClient=SUPABASE_READY?window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.publishableKey,{auth:{autoRefreshToken:true,persistSession:true,storage:window.localStorage,storageKey:"infinity-auth-session-v2",detectSessionInUrl:true,flowType:"pkce"}}):null;
 let authSession=null;
 let authUser=null;
 let authMode="login";

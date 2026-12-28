@@ -115,18 +115,24 @@ async function validateSupabaseToken(token) {
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     return { ok: false, status: 500, message: 'Supabase não configurado no servidor. Adicione SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY na Vercel.' };
   }
+  // Timeout curto: uma função serverless presa aqui segura a conexão e atrasa as demais.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       headers: {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${token}`,
       },
+      signal: controller.signal,
     });
     if (!r.ok) return { ok: false, status: 401, message: 'Sessão inválida ou expirada.' };
     const user = await r.json();
     return { ok: true, user };
   } catch {
     return { ok: false, status: 502, message: 'Não foi possível validar a sessão agora.' };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

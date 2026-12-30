@@ -3027,6 +3027,8 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
 .api-results-list .result-actions button.primary{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
 .api-results-list .result-actions button[data-action="open-api-details"]{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
 .api-results-list .result-actions a.btn{background:#111!important;border:1px solid #555!important;color:#f2f2f2!important}
+.api-results-list .price-suggest{font-size:12px;color:#d4d4d8;background:#0a0a0a;border:1px solid #2f2f2f;border-radius:10px;padding:7px 9px;line-height:1.35}
+.api-results-list .price-suggest b{color:#facc15;font-weight:700}
 #apiDetailsModal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:9999;overflow:auto;padding:14px}
 #apiDetailsModal.open{display:block}
 #apiDetailsModal .modal-box{background:#000;border:1px solid #333;border-radius:16px;max-width:560px;margin:24px auto;padding:18px 16px;position:relative}
@@ -8887,6 +8889,12 @@ function safeHttpUrl(url){
  const s=String(url||"").trim();
  return /^https?:\/\//i.test(s)?s:"";
 }
+// Faixa sugerida de cobrança: mínimo R$ 300; o teto sobe com o potencial da empresa.
+function suggestedPriceRange(l){
+ const s=chanceScore(l);
+ const max=s>=70?1200:s>=40?800:500;
+ return {min:300,max};
+}
 function apiResultCardHTML(l,idx){
  const dup=companyService.findDuplicate(l,leads);
  const image=safeHttpUrl(l.image);
@@ -8912,6 +8920,7 @@ function apiResultCardHTML(l,idx){
     ${context?`<div class="search-result-context">${esc(context.length>220?context.slice(0,217)+"…":context)}</div>`:""}
    </div></div>
    <div class="result-meta">${infoLines}</div>
+   <div class="price-suggest">Sugestão de cobrança: <b>R$ ${suggestedPriceRange(l).min} a R$ ${suggestedPriceRange(l).max}</b></div>
    ${source?`<div class="search-result-source">Fonte: <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(l.sourceTitle||source)}</a></div>`:""}
    <div class="result-actions" style="margin-top:10px">
     ${dup?`<span class="chip">Já cadastrada: ${esc(dup.name)}</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite de empresas salvas do plano atingido</span>`:`<button class="primary" style="padding:9px 14px" data-action="save-api-result" data-index="${idx}">＋ Salvar empresa</button>`)}

@@ -3102,6 +3102,133 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
  #apiResultsModal .prospect-card-footer{flex-direction:row}
 }
 </style>
+<style id="infinity-prospect-ux-refinement-v2">
+:root{--ip-bg:#090B0E;--ip-surface:#12161C;--ip-surface-2:#202630;--ip-border:#2B333E;--ip-text:#F4F5F7;--ip-muted:#A1A9B5;--ip-red:#C8343E;--ip-red-hover:#B92732;--ip-gold:#F0C75E}
+#apiResultsModal .api-results-sheet{position:relative;width:min(920px,calc(100vw - 28px));max-width:920px!important;max-height:calc(100dvh - 30px);overflow-y:auto;padding:clamp(18px,3vw,30px);background:var(--ip-bg)!important;border:1px solid var(--ip-border)!important;border-radius:22px;box-shadow:0 26px 90px rgba(0,0,0,.66)}
+#apiResultsModal .prospect-results-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}
+#apiResultsModal .prospect-results-heading-copy{min-width:0;flex:1}
+#apiResultsModal .prospect-results-heading-copy h2{font-size:clamp(23px,3vw,30px);line-height:1.15;letter-spacing:-.035em;margin:0 0 8px;color:var(--ip-text)}
+#apiResultsModal #apiResultsSub{font-size:14px;line-height:1.6;color:var(--ip-muted);max-width:680px;margin:0}
+#apiResultsModal .prospect-back-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 13px;border-radius:12px;background:#171C23;border:1px solid #353E49;color:var(--ip-text);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+#apiResultsModal .prospect-back-btn span:first-child{font-size:18px;line-height:1;color:#F18B90}
+#apiResultsModal .prospect-back-short{display:none}
+#apiResultsModal .prospect-back-btn:hover{background:#202630;border-color:#657080}
+#apiResultsModal .api-results-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,235px);gap:10px;align-items:center;margin:0 0 14px}
+#apiResultsModal .api-results-toolbar input,#apiResultsModal .api-results-toolbar select{width:100%;min-width:0;min-height:48px;padding:0 15px;border-radius:12px;background:#11151A;border:1px solid var(--ip-border);color:var(--ip-text);font-size:14px;outline:none}
+#apiResultsModal .api-results-toolbar input:focus,#apiResultsModal .api-results-toolbar select:focus{border-color:#D65A62;box-shadow:0 0 0 3px rgba(200,52,62,.18)}
+#apiResultsModal #apiResultsCount{grid-column:1/-1;font-size:12px;color:var(--ip-muted);padding:0 2px}
+#apiResultsModal .api-results-layout{display:block}
+#apiResultsModal .api-results-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-height:none;overflow:visible;padding:1px 2px 8px 1px;align-items:stretch}
+#apiResultsModal .api-results-panel{display:none!important}
+#apiResultsModal .prospect-opportunity-card{display:flex;flex-direction:column;gap:15px;width:100%;min-width:0;padding:20px 21px;border-radius:17px;border:1px solid var(--ip-border);background:linear-gradient(145deg,#151A21 0%,#11151B 70%,#0E1217 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:border-color .18s ease,box-shadow .18s ease}
+#apiResultsModal .prospect-opportunity-card:hover{border-color:#48525F;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#apiResultsModal .prospect-opportunity-card.is-selected{border-color:rgba(200,52,62,.7);box-shadow:0 0 0 1px rgba(200,52,62,.13),inset 0 1px 0 rgba(255,255,255,.035)}
+#apiResultsModal .prospect-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-width:0}
+#apiResultsModal .prospect-card-title-wrap{min-width:0;flex:1}
+#apiResultsModal .prospect-card-title-wrap .result-name{font-size:19px;line-height:1.3;font-weight:750;letter-spacing:-.02em;margin:0 0 6px;color:var(--ip-text);overflow-wrap:break-word;word-break:normal}
+#apiResultsModal .prospect-card-title-wrap .result-meta{font-size:14px;line-height:1.5;color:var(--ip-muted);overflow-wrap:break-word}
+#apiResultsModal .prospect-score{flex:0 0 auto;white-space:nowrap;font-size:12px;font-weight:750;color:#F3B7BB;background:rgba(200,52,62,.13);border:1px solid rgba(200,52,62,.34);padding:7px 10px;border-radius:9px}
+#apiResultsModal .prospect-card-metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px}
+#apiResultsModal .prospect-metric{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:13px 14px;border-radius:12px;background:#0C1015;border:1px solid #27303A}
+#apiResultsModal .prospect-metric span{font-size:12px;line-height:1.4;color:var(--ip-muted)}
+#apiResultsModal .prospect-metric strong{font-size:15px;line-height:1.4;color:var(--ip-text);overflow-wrap:break-word}
+#apiResultsModal .prospect-price strong{font-size:17px;color:var(--ip-gold)}
+#apiResultsModal .prospect-card-footer{display:flex;align-items:stretch;gap:10px;margin-top:1px}
+#apiResultsModal .prospect-card-footer button{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;min-height:46px;padding:11px 15px;border-radius:11px;font-size:14px;font-weight:750;cursor:pointer}
+#apiResultsModal .prospect-card-footer .prospect-details-btn{background:var(--ip-red);border:1px solid var(--ip-red);color:#fff}
+#apiResultsModal .prospect-card-footer .prospect-details-btn:hover{background:var(--ip-red-hover);border-color:var(--ip-red-hover)}
+#apiResultsModal .prospect-card-footer .prospect-save-btn{background:#202630;border:1px solid #3A4552;color:var(--ip-text)}
+#apiResultsModal .prospect-card-footer .prospect-save-btn:hover{background:#2A3440;border-color:#657080}
+#apiResultsModal .prospect-card-availability{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.45;color:var(--ip-muted)}
+#apiResultsModal .prospect-card-availability span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6F7A88;margin:0 7px 1px 0}
+#apiResultsModal .prospect-card-availability span:first-child:before{background:#55B78A}
+#apiResultsModal .prospect-saved-chip{align-self:center;font-size:12px;color:#8ED5B0;background:rgba(85,183,138,.1);border:1px solid rgba(85,183,138,.22);padding:8px 11px;border-radius:10px}
+#apiResultsModal .plan-cap-warning{align-self:center;font-size:12px;padding:8px 11px;border-radius:10px}
+#apiResultsModal .prospect-exit-guard[hidden]{display:none!important}
+#apiResultsModal .prospect-exit-guard{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(5px)}
+#apiResultsModal .prospect-exit-dialog{width:min(430px,100%);padding:24px;border:1px solid #38414C;border-radius:19px;background:#12161C;box-shadow:0 25px 80px rgba(0,0,0,.58)}
+#apiResultsModal .prospect-exit-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(200,52,62,.13);border:1px solid rgba(200,52,62,.32);color:#F18B90;font-size:20px;font-weight:800}
+#apiResultsModal .prospect-exit-dialog h3{font-size:20px;line-height:1.3;margin:15px 0 8px;color:var(--ip-text)}
+#apiResultsModal .prospect-exit-dialog p{font-size:14px;line-height:1.65;color:var(--ip-muted);margin:0}
+#apiResultsModal .prospect-exit-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:20px}
+#apiResultsModal .prospect-exit-actions button{width:100%;min-height:46px;padding:11px 14px;border-radius:11px;font-size:14px;font-weight:750;cursor:pointer}
+#apiResultsModal .prospect-stay-btn{background:#242C36;border:1px solid #3D4856;color:#fff}
+#apiResultsModal .prospect-discard-btn{background:transparent;border:1px solid rgba(200,52,62,.52);color:#F19AA0}
+#apiResultsModal .prospect-stay-btn:focus-visible,#apiResultsModal .prospect-discard-btn:focus-visible,#apiResultsModal .prospect-back-btn:focus-visible,#apiResultsModal .prospect-card-footer button:focus-visible{outline:3px solid rgba(240,199,94,.7);outline-offset:2px}
+/* A ficha de detalhes é criada em um modal próprio; estes estilos garantem a mesma hierarquia visual. */
+#apiDetailsModal{position:fixed;inset:0;z-index:10010;display:none;overflow-y:auto;padding:14px;background:rgba(0,0,0,.84);backdrop-filter:blur(5px)}
+#apiDetailsModal.open{display:block}
+#apiDetailsModal .modal-box{position:relative;width:min(760px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;margin:0 auto;padding:clamp(20px,4vw,30px);border:1px solid #303945;border-radius:20px;background:var(--ip-bg);color:var(--ip-text);box-shadow:0 26px 90px rgba(0,0,0,.7)}
+#apiDetailsModal .modal-close{position:sticky;top:0;float:right;z-index:2;display:grid;place-items:center;width:40px;height:40px;margin:-7px -7px 0 10px;border-radius:11px;background:#202630;border:1px solid #394452;color:#fff;font-size:21px;cursor:pointer}
+#apiDetailsModal .prospect-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:3px 46px 18px 0;border-bottom:1px solid #29323D;clear:both}
+#apiDetailsModal .prospect-detail-eyebrow{font-size:11px;letter-spacing:.12em;color:#F18B90;font-weight:800}
+#apiDetailsModal .api-panel-name{font-size:clamp(22px,4vw,29px);line-height:1.22;letter-spacing:-.025em;margin:7px 0 6px;color:var(--ip-text);overflow-wrap:break-word}
+#apiDetailsModal .api-panel-sub{font-size:14px;line-height:1.55;color:var(--ip-muted);margin:0}
+#apiDetailsModal .prospect-score{white-space:nowrap;font-size:12px;font-weight:750;color:#F3B7BB;background:rgba(200,52,62,.13);border:1px solid rgba(200,52,62,.34);padding:7px 10px;border-radius:9px}
+#apiDetailsModal .prospect-detail-highlight{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin:18px 0 22px}
+#apiDetailsModal .prospect-detail-highlight>div{display:flex;flex-direction:column;gap:7px;padding:15px;border-radius:13px;background:#121820;border:1px solid #2B3541}
+#apiDetailsModal .prospect-detail-highlight span{font-size:12px;color:var(--ip-muted)}
+#apiDetailsModal .prospect-detail-highlight strong{font-size:16px;line-height:1.4;color:var(--ip-text)}
+#apiDetailsModal .prospect-detail-highlight>div:last-child strong{font-size:18px;color:var(--ip-gold)}
+#apiDetailsModal .prospect-detail-section{margin:21px 0}
+#apiDetailsModal .prospect-detail-section h4{font-size:15px;line-height:1.35;color:var(--ip-text);margin:0 0 12px}
+#apiDetailsModal .api-panel-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0}
+#apiDetailsModal .api-panel-facts>div{min-width:0;padding:12px 13px;border-radius:11px;background:#11161D;border:1px solid #28323D}
+#apiDetailsModal .api-panel-facts dt{font-size:11px;line-height:1.35;color:var(--ip-muted);margin-bottom:6px}
+#apiDetailsModal .api-panel-facts dd{font-size:14px;line-height:1.55;color:var(--ip-text);overflow-wrap:anywhere;margin:0}
+#apiDetailsModal .api-panel-facts a{color:#F18B90;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#apiDetailsModal .api-panel-facts .prospect-detail-context{grid-column:1/-1}
+#apiDetailsModal .api-panel-approach{margin:0;padding:15px;border-radius:12px;background:#121820;border:1px solid #2B3541;color:#D9DEE5;font-size:14px;line-height:1.7}
+#apiDetailsModal .prospect-detail-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:17px;border-top:1px solid #29323D;margin-top:21px}
+#apiDetailsModal .prospect-detail-actions>a,#apiDetailsModal .prospect-detail-actions>button{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:11px 16px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:750}
+#apiDetailsModal .prospect-detail-actions>a.primary{background:var(--ip-red);border:1px solid var(--ip-red);color:#fff}
+#apiDetailsModal .prospect-detail-actions>a.primary:hover{background:var(--ip-red-hover)}
+#apiDetailsModal .prospect-detail-actions>a.btn,#apiDetailsModal .prospect-detail-save{background:#202630;border:1px solid #3A4552;color:#F4F5F7}
+#apiDetailsModal .prospect-detail-actions a:focus-visible,#apiDetailsModal .prospect-detail-actions button:focus-visible{outline:3px solid rgba(240,199,94,.7);outline-offset:2px}
+@media(max-width:600px){
+ #apiResultsModal .api-results-sheet{width:calc(100vw - 16px);max-height:calc(100dvh - 18px);padding:17px 13px 14px;border-radius:19px}
+ #apiResultsModal .prospect-results-header{gap:9px;margin-bottom:17px}
+ #apiResultsModal .prospect-results-heading-copy h2{font-size:23px}
+ #apiResultsModal #apiResultsSub{font-size:13px;line-height:1.55}
+ #apiResultsModal .prospect-back-btn{min-height:39px;padding:8px 10px;font-size:12px}
+ #apiResultsModal .prospect-back-long{display:none}
+ #apiResultsModal .prospect-back-short{display:inline}
+ #apiResultsModal .api-results-toolbar{grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+ #apiResultsModal .api-results-toolbar input,#apiResultsModal .api-results-toolbar select{min-height:46px;font-size:14px}
+ #apiResultsModal #apiResultsCount{grid-column:auto}
+ #apiResultsModal .api-results-list{grid-template-columns:minmax(0,1fr);gap:11px}
+ #apiResultsModal .prospect-opportunity-card{padding:16px 15px;gap:13px;border-radius:15px}
+ #apiResultsModal .prospect-card-title-wrap .result-name{font-size:18px;line-height:1.32}
+ #apiResultsModal .prospect-card-title-wrap .result-meta{font-size:13px;line-height:1.5}
+ #apiResultsModal .prospect-score{font-size:11px;padding:6px 8px}
+ #apiResultsModal .prospect-card-metrics{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+ #apiResultsModal .prospect-metric{padding:11px 10px;gap:6px}
+ #apiResultsModal .prospect-metric span{font-size:11px}
+ #apiResultsModal .prospect-metric strong{font-size:14px}
+ #apiResultsModal .prospect-price strong{font-size:15px}
+ #apiResultsModal .prospect-card-footer{gap:8px}
+ #apiResultsModal .prospect-card-footer button{min-height:45px;padding:10px 8px;font-size:13px}
+ #apiResultsModal .prospect-card-availability{font-size:11px;gap:7px 14px}
+ #apiResultsModal .prospect-exit-dialog{padding:20px;border-radius:16px}
+ #apiDetailsModal{padding:8px}
+ #apiDetailsModal .modal-box{max-height:calc(100dvh - 16px);padding:18px 15px;border-radius:17px}
+ #apiDetailsModal .modal-close{width:37px;height:37px}
+ #apiDetailsModal .prospect-detail-heading{padding-right:43px}
+ #apiDetailsModal .prospect-detail-highlight{grid-template-columns:1fr 1.2fr;gap:8px;margin:15px 0 19px}
+ #apiDetailsModal .prospect-detail-highlight>div{padding:12px 10px}
+ #apiDetailsModal .prospect-detail-highlight strong{font-size:14px}
+ #apiDetailsModal .prospect-detail-highlight>div:last-child strong{font-size:16px}
+ #apiDetailsModal .api-panel-facts{grid-template-columns:1fr;gap:8px}
+ #apiDetailsModal .api-panel-facts .prospect-detail-context{grid-column:auto}
+ #apiDetailsModal .prospect-detail-actions{display:grid;grid-template-columns:1fr;gap:8px}
+ #apiDetailsModal .prospect-detail-actions>a,#apiDetailsModal .prospect-detail-actions>button{width:100%;min-height:47px}
+}
+@media(max-width:360px){
+ #apiResultsModal .prospect-card-metrics{grid-template-columns:1fr}
+ #apiResultsModal .prospect-card-footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){#apiResultsModal .prospect-opportunity-card{transition:none}}
+</style>
 </head>
 <body class="landing-mode">
 <div class="lp-progress" aria-hidden="true"></div>
@@ -4061,8 +4188,13 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
 <!-- API SEARCH RESULTS MODAL — salvar empresa por empresa, não tudo de uma vez -->
 <div class="modal" id="apiResultsModal">
 <div class="sheet api-results-sheet" style="max-width:960px">
-<h2>Oportunidades encontradas</h2>
-<div class="sub" id="apiResultsSub">—</div>
+<div class="prospect-results-header">
+ <div class="prospect-results-heading-copy">
+  <h2>Oportunidades encontradas</h2>
+  <div class="sub" id="apiResultsSub">—</div>
+ </div>
+ <button type="button" class="prospect-back-btn" id="apiResultsBackBtn" aria-label="Voltar à área de prospecção"><span aria-hidden="true">←</span><span class="prospect-back-long">Voltar à prospecção</span><span class="prospect-back-short">Voltar</span></button>
+</div>
 <div class="api-results-toolbar">
   <input id="apiResultsFilter" type="search" placeholder="Buscar empresa nesta lista..." aria-label="Filtrar resultados encontrados">
   <select id="apiResultsSort" aria-label="Ordenar empresas encontradas">
@@ -4073,9 +4205,17 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
   <span id="apiResultsCount" aria-live="polite"></span>
 </div>
 <div class="api-results-layout"><div id="apiResultsList" class="api-results-list"></div><aside id="apiResultsPanel" class="api-results-panel" aria-live="polite"></aside></div>
-<div class="modal-actions"><div></div><div class="right">
-<button type="button" class="secondary" id="apiResultsCloseBtn">Fechar</button>
-</div></div>
+<div class="prospect-exit-guard" id="apiResultsExitConfirm" hidden aria-hidden="true">
+ <div class="prospect-exit-dialog" role="alertdialog" aria-modal="true" aria-labelledby="apiExitTitle" aria-describedby="apiExitDescription">
+  <div class="prospect-exit-icon" aria-hidden="true">!</div>
+  <h3 id="apiExitTitle">Sair dos resultados?</h3>
+  <p id="apiExitDescription">As empresas que você ainda não salvou serão perdidas. As que já foram salvas continuarão na sua carteira.</p>
+  <div class="prospect-exit-actions">
+   <button type="button" class="prospect-stay-btn" id="apiResultsStayBtn">Continuar analisando</button>
+   <button type="button" class="prospect-discard-btn" id="apiResultsDiscardBtn">Voltar e descartar</button>
+  </div>
+ </div>
+</div>
 </div></div>
 
 <!-- TAVILY SEARCH RESULT DETAILS -->
@@ -8972,24 +9112,25 @@ function apiResultCardHTML(l,idx){
  const phone=l.tel||l.phone||"";
  return `<article class="result-card prospect-opportunity-card" id="result_${idx}">
    <div class="prospect-card-top">
-    <div class="prospect-card-identity">
-     <div class="prospect-card-monogram" aria-hidden="true">${esc(String(l.name||"E").trim().charAt(0).toUpperCase())}</div>
-     <div class="prospect-card-title-wrap">
+    <div class="prospect-card-title-wrap">
       <h3 class="result-name">${esc(l.name||"Empresa sem nome")}</h3>
       <div class="result-meta">${esc([l.nicho,l.cidade,l.estado].filter(Boolean).join(" · ")||"Localização não informada")}</div>
-     </div>
     </div>
-    <span class="prospect-score">${score}/100</span>
+    <span class="prospect-score" aria-label="Pontuação ${score} de 100">${score}/100</span>
    </div>
    <div class="prospect-card-metrics">
-    <div class="prospect-metric"><span>Potencial</span><strong>${chanceLabel(score)}</strong></div>
-    <div class="prospect-metric prospect-price"><span>Sugestão de Landing Page</span><strong>R$ ${price.min} a R$ ${price.max}</strong></div>
+    <div class="prospect-metric"><span>Potencial da oportunidade</span><strong>${chanceLabel(score)}</strong></div>
+    <div class="prospect-metric prospect-price"><span>Sugestão de valor da Landing Page</span><strong>R$ ${price.min} a R$ ${price.max}</strong></div>
    </div>
    <div class="prospect-card-footer">
     <button class="btn prospect-details-btn" type="button" data-action="open-api-details" data-index="${idx}">Ver detalhes <span aria-hidden="true">→</span></button>
-    ${dup?`<span class="chip prospect-saved-chip">Já cadastrada</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite atingido</span>`:`<button class="primary prospect-save-btn" type="button" data-action="save-api-result" data-index="${idx}">＋ Salvar</button>`)}
+    ${dup?`<span class="chip prospect-saved-chip">Já está na sua carteira</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite de empresas salvas atingido</span>`:`<button class="secondary prospect-save-btn" type="button" data-action="save-api-result" data-index="${idx}">＋ Salvar empresa</button>`)}
    </div>
-   <div class="prospect-card-availability">${phone?'<span>Telefone disponível</span>':'<span>Telefone não encontrado</span>'}${social?'<span>Instagram disponível</span>':''}${site?'<span>Site disponível</span>':'<span>Sem site identificado</span>'}</div>
+   <div class="prospect-card-availability" aria-label="Dados disponíveis">
+     ${phone?'<span>Telefone disponível</span>':'<span>Telefone não encontrado</span>'}
+     ${social?'<span>Instagram disponível</span>':''}
+     ${site?'<span>Site disponível</span>':'<span>Sem site identificado</span>'}
+   </div>
   </article>`;
 }
 let apiResultSelected=-1;
@@ -9091,8 +9232,46 @@ function saveApiResult(idx){
  toast(`"${clean.name}" salva pra abordar depois.`);
  renderApiResultsList();
 }
-document.getElementById("apiResultsCloseBtn").addEventListener("click",()=>apiResultsModalEl.classList.remove("show"));
-apiResultsModalEl.addEventListener("click",e=>{if(e.target===apiResultsModalEl)apiResultsModalEl.classList.remove("show")});
+function countUnsavedApiResults(){
+ return apiResultsData.filter(item=>!companyService.findDuplicate(item,leads)).length;
+}
+function showApiResultsExitConfirmation(){
+ const guard=document.getElementById("apiResultsExitConfirm");
+ if(!guard)return;
+ const pending=countUnsavedApiResults();
+ if(pending===0){finishApiResultsExit(false);return;}
+ const description=document.getElementById("apiExitDescription");
+ if(description)description.textContent=`${pending} ${pending===1?"empresa ainda não foi salva e será perdida":"empresas ainda não foram salvas e serão perdidas"}. As empresas já salvas continuarão na sua carteira.`;
+ guard.hidden=false;
+ guard.setAttribute("aria-hidden","false");
+ document.getElementById("apiResultsStayBtn")?.focus();
+}
+function finishApiResultsExit(discard){
+ const guard=document.getElementById("apiResultsExitConfirm");
+ if(guard){guard.hidden=true;guard.setAttribute("aria-hidden","true");}
+ if(discard){
+  apiResultsData=[];
+  apiResultSelected=-1;
+  const list=document.getElementById("apiResultsList");if(list)list.innerHTML="";
+  const panel=document.getElementById("apiResultsPanel");if(panel)panel.innerHTML="";
+ }
+ apiResultsModalEl.classList.remove("show");
+}
+document.getElementById("apiResultsBackBtn")?.addEventListener("click",showApiResultsExitConfirmation);
+document.getElementById("apiResultsStayBtn")?.addEventListener("click",()=>{
+ const guard=document.getElementById("apiResultsExitConfirm");if(guard){guard.hidden=true;guard.setAttribute("aria-hidden","true");}
+ document.getElementById("apiResultsBackBtn")?.focus();
+});
+document.getElementById("apiResultsDiscardBtn")?.addEventListener("click",()=>finishApiResultsExit(true));
+apiResultsModalEl.addEventListener("click",e=>{if(e.target===apiResultsModalEl)showApiResultsExitConfirmation()});
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape"||!apiResultsModalEl.classList.contains("show"))return;
+ const guard=document.getElementById("apiResultsExitConfirm");
+ if(guard&&!guard.hidden){guard.hidden=true;guard.setAttribute("aria-hidden","true");return;}
+ const details=document.getElementById("apiDetailsModal");
+ if(details?.classList.contains("open")){details.classList.remove("open");return;}
+ e.preventDefault();showApiResultsExitConfirmation();
+});
 
 /* ===== UPGRADE MODAL ===== */
 function showUpgradeModal(){

@@ -3013,43 +3013,94 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
 @media (max-width:520px){.cookie-notice{flex-direction:column;align-items:stretch;text-align:left}}
 </style>
 <style id="results-grid-v1">
-.api-results-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
-.api-results-list .result-card{background:#000!important;border:1px solid #2b2b2b!important;border-radius:14px!important;padding:10px!important;display:flex!important;flex-direction:column;gap:8px;min-width:0;font-size:12px}
-.api-results-list .search-result-media{display:flex!important;flex-direction:column;gap:8px;align-items:stretch}
-.api-results-list .search-result-media img{width:100%!important;height:96px!important;object-fit:cover;border-radius:10px}
-.api-results-list .result-name{font-size:14px;line-height:1.25;word-break:break-word}
-.api-results-list .result-name .chip{margin-top:4px;display:inline-block}
-.api-results-list .result-meta,.api-results-list .search-result-context,.api-results-list .search-result-source{word-break:break-word;font-size:11.5px;line-height:1.45}
-.api-results-list .result-actions{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto!important}
-.api-results-list .result-actions>*{grid-column:auto}
-.api-results-list .result-actions .chip,.api-results-list .result-actions .plan-cap-warning{grid-column:1/-1;white-space:normal;text-align:center}
-.api-results-list .result-actions button,.api-results-list .result-actions a.btn{padding:9px 6px!important;font-size:12px!important;text-align:center;justify-content:center;min-width:0;border-radius:10px!important}
-.api-results-list .result-actions button.primary{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
-.api-results-list .result-actions button[data-action="open-api-details"]{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
-.api-results-list .result-actions a.btn{background:#111!important;border:1px solid #555!important;color:#f2f2f2!important}
-.api-results-list .price-suggest{font-size:12px;color:#d4d4d8;background:#0a0a0a;border:1px solid #2f2f2f;border-radius:10px;padding:7px 9px;line-height:1.35}
-.api-results-list .price-suggest b{color:#facc15;font-weight:700}
 #apiDetailsModal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:9999;overflow:auto;padding:14px}
 #apiDetailsModal.open{display:block}
 #apiDetailsModal .modal-box{background:#000;border:1px solid #333;border-radius:16px;max-width:560px;margin:24px auto;padding:18px 16px;position:relative}
 #apiDetailsModal .modal-close{position:absolute;top:10px;right:10px;background:#222;color:#fff;border:0;border-radius:8px;padding:6px 11px;font-size:15px;cursor:pointer}
 </style>
-<style id="results-sheet-black-v1">
-#apiResultsModal .sheet.api-results-sheet{background:#000!important;border-color:#2b2b2b!important}
-</style>
-<style id="results-layout-v2">
-.api-results-list .result-card{gap:6px!important;padding:10px!important;justify-content:flex-start}
-.api-results-list .result-name{margin:0}
-.api-results-list .result-meta{line-height:1.4;color:#d4d4d8}
-.api-results-list .result-meta br{line-height:1.4}
-.api-results-list .result-meta a,.api-results-list .search-result-source a{color:#f87171!important;text-decoration:underline}
-.api-results-list .search-result-source{color:#a1a1aa;font-size:11px}
-.api-results-list .search-result-source a{color:#d4d4d8!important}
-.api-results-list .result-actions{grid-template-columns:1fr 1fr!important;gap:6px!important;margin-top:auto!important;padding-top:4px}
-.api-results-list .result-actions>button.primary{grid-column:1/-1!important}
-.api-results-list .result-actions button,.api-results-list .result-actions a.btn{font-size:12px!important;line-height:1.15!important;padding:9px 4px!important;white-space:normal}
-.api-results-list .result-actions .chip{grid-column:1/-1;font-size:11.5px;padding:6px 8px}
-.api-results-list .price-suggest{font-size:11.5px;padding:6px 8px;line-height:1.3}
+<style id="infinity-opportunity-redesign">
+/* Resultados da prospecção — redesign visual isolado, sem alterar a lógica de busca */
+#apiResultsModal .api-results-sheet{width:min(1040px,calc(100vw - 28px));max-width:1040px!important;padding:clamp(18px,3vw,30px);border:1px solid rgba(255,255,255,.10);background:#08090b;box-shadow:0 28px 90px rgba(0,0,0,.72)}
+#apiResultsModal .api-results-sheet>h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em;margin:0 0 7px;color:#f7f7f8}
+#apiResultsModal #apiResultsSub{font-size:14px;line-height:1.55;color:#9ca3af;max-width:680px;margin-bottom:22px}
+#apiResultsModal .api-results-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,220px);gap:10px;align-items:center;margin:0 0 14px}
+#apiResultsModal .api-results-toolbar input,#apiResultsModal .api-results-toolbar select{min-height:48px;border-radius:13px;background:#111317;border:1px solid #292d34;color:#f4f4f5;padding:0 15px;font-size:14px;min-width:0}
+#apiResultsModal #apiResultsCount{grid-column:1/-1;font-size:12px;color:#8b929d;padding:0 2px}
+#apiResultsModal .api-results-layout{display:block}
+#apiResultsModal .api-results-list{max-height:min(62vh,720px);overflow-y:auto;padding:2px 3px 6px 1px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch}
+#apiResultsModal .api-results-panel{display:none!important}
+#apiResultsModal .prospect-opportunity-card{min-width:0;display:flex;flex-direction:column;gap:15px;padding:17px;border-radius:18px;border:1px solid #292d34;background:linear-gradient(155deg,#15191f 0%,#101317 65%,#0d1014 100%);cursor:default;transition:border-color .18s ease,transform .18s ease,background .18s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+#apiResultsModal .prospect-opportunity-card:hover{border-color:rgba(229,72,77,.55);transform:translateY(-1px)}
+#apiResultsModal .prospect-opportunity-card.is-selected{border-color:rgba(229,72,77,.72);box-shadow:0 0 0 1px rgba(229,72,77,.12),inset 0 1px 0 rgba(255,255,255,.04)}
+#apiResultsModal .prospect-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+#apiResultsModal .prospect-card-identity{display:flex;align-items:center;gap:11px;min-width:0}
+#apiResultsModal .prospect-card-monogram{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#282d35,#171a20);border:1px solid #343a44;color:#fff;font-size:16px;font-weight:750}
+#apiResultsModal .prospect-card-title-wrap{min-width:0}
+#apiResultsModal .prospect-card-title-wrap .result-name{font-size:16px;line-height:1.25;margin:0 0 5px;overflow-wrap:anywhere;color:#f5f5f5}
+#apiResultsModal .prospect-card-title-wrap .result-meta{font-size:12px;line-height:1.4;color:#9ca3af}
+#apiResultsModal .prospect-score{white-space:nowrap;font-size:11px;font-weight:700;color:#f4b7ba;background:rgba(229,72,77,.10);border:1px solid rgba(229,72,77,.24);padding:6px 8px;border-radius:8px}
+#apiResultsModal .prospect-card-metrics{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
+#apiResultsModal .prospect-metric{min-width:0;display:flex;flex-direction:column;gap:5px;padding:11px 12px;border-radius:12px;background:#0b0d10;border:1px solid #242830}
+#apiResultsModal .prospect-metric span{font-size:10px;line-height:1.3;color:#8e96a2}
+#apiResultsModal .prospect-metric strong{font-size:14px;line-height:1.35;color:#f0f1f3;overflow-wrap:anywhere}
+#apiResultsModal .prospect-price strong{color:#f1c85b;font-size:14px}
+#apiResultsModal .prospect-card-footer{display:flex;gap:8px;align-items:stretch;margin-top:auto}
+#apiResultsModal .prospect-card-footer button{min-height:42px;padding:9px 12px;border-radius:11px;font-size:13px;font-weight:650;flex:1}
+#apiResultsModal .prospect-card-footer .prospect-details-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#20252d;border:1px solid #343b46;color:#fff}
+#apiResultsModal .prospect-card-footer .prospect-details-btn:hover{background:#2a3039;border-color:#555e6c}
+#apiResultsModal .prospect-card-footer .prospect-save-btn{background:#e5484d;border:1px solid #e5484d;color:#fff}
+#apiResultsModal .prospect-card-availability{display:flex;flex-wrap:wrap;gap:6px 10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:10px;color:#929aa5}
+#apiResultsModal .prospect-card-availability span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#737b87;margin:0 6px 1px 0}
+#apiResultsModal .prospect-card-availability span:first-child:before{background:#65bd91}
+#apiResultsModal .prospect-saved-chip{align-self:center;font-size:11px}
+#apiResultsModal .prospect-detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:17px;border-bottom:1px solid #292d34}
+#apiResultsModal .prospect-detail-eyebrow{font-size:10px;letter-spacing:.13em;color:#e66a70;font-weight:750}
+#apiResultsModal .api-panel-name{font-size:24px;line-height:1.2;margin:7px 0 5px;overflow-wrap:anywhere}
+#apiResultsModal .api-panel-sub{margin:0;color:#9ca3af;font-size:13px}
+#apiResultsModal .prospect-detail-highlight{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:17px 0}
+#apiResultsModal .prospect-detail-highlight>div{display:grid;gap:5px;padding:13px;border-radius:13px;background:#11151a;border:1px solid #292f38}
+#apiResultsModal .prospect-detail-highlight span{font-size:11px;color:#969eaa}
+#apiResultsModal .prospect-detail-highlight strong{font-size:16px;color:#f3f4f6}
+#apiResultsModal .prospect-detail-highlight>div:last-child strong{color:#f1c85b}
+#apiResultsModal .prospect-detail-section{margin:17px 0}
+#apiResultsModal .prospect-detail-section h4{margin:0 0 12px;font-size:13px;color:#e6e7e9}
+#apiResultsModal .api-panel-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+#apiResultsModal .api-panel-facts>div{min-width:0;padding:10px 11px;border-radius:11px;background:#101318;border:1px solid #242a32}
+#apiResultsModal .api-panel-facts dt{font-size:10px;color:#8e96a2;margin-bottom:4px}
+#apiResultsModal .api-panel-facts dd{font-size:13px;line-height:1.45;overflow-wrap:anywhere;color:#f0f1f3}
+#apiResultsModal .api-panel-facts a{color:#f18b90;text-decoration:underline;text-underline-offset:2px}
+#apiResultsModal .api-panel-facts .prospect-detail-context{grid-column:1/-1}
+#apiResultsModal .api-panel-approach{margin:0;color:#c6cbd2;font-size:13px;line-height:1.65}
+#apiResultsModal .prospect-detail-actions{display:flex;flex-wrap:wrap;gap:9px;padding-top:14px;border-top:1px solid #292d34}
+#apiResultsModal .prospect-detail-actions>a,#apiResultsModal .prospect-detail-actions>button{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 14px;border-radius:11px;text-decoration:none;font-size:13px;font-weight:700}
+#apiResultsModal .prospect-detail-actions>a.primary{background:#e5484d;border:1px solid #e5484d;color:white}
+#apiResultsModal .prospect-detail-actions>a.btn,#apiResultsModal .prospect-detail-save{background:#20252d;border:1px solid #353d48;color:#f5f5f5}
+@media(max-width:620px){
+ #apiResultsModal .api-results-sheet{width:calc(100vw - 18px);padding:17px 14px 14px;max-height:calc(100dvh - 24px);overflow:auto;border-radius:20px}
+ #apiResultsModal .api-results-toolbar{grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+ #apiResultsModal .api-results-toolbar input,#apiResultsModal .api-results-toolbar select{width:100%;min-height:46px}
+ #apiResultsModal #apiResultsCount{grid-column:auto}
+ #apiResultsModal .api-results-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:none;overflow:visible}
+ #apiResultsModal .prospect-opportunity-card{padding:11px;gap:11px;border-radius:15px}
+ #apiResultsModal .prospect-card-identity{align-items:flex-start;gap:7px}
+ #apiResultsModal .prospect-card-monogram{width:30px;height:30px;flex-basis:30px;border-radius:9px;font-size:12px}
+ #apiResultsModal .prospect-card-title-wrap .result-name{font-size:13px}
+ #apiResultsModal .prospect-card-title-wrap .result-meta{font-size:10px}
+ #apiResultsModal .prospect-score{font-size:9px;padding:5px 6px}
+ #apiResultsModal .prospect-card-metrics{grid-template-columns:1fr;gap:6px}
+ #apiResultsModal .prospect-metric{padding:8px}
+ #apiResultsModal .prospect-metric span{font-size:9px}
+ #apiResultsModal .prospect-metric strong,#apiResultsModal .prospect-price strong{font-size:11px}
+ #apiResultsModal .prospect-card-footer{flex-direction:column;gap:6px}
+ #apiResultsModal .prospect-card-footer button{width:100%;min-height:38px;padding:7px 5px;font-size:11px}
+ #apiResultsModal .prospect-card-availability{font-size:9px;gap:5px;padding-top:8px}
+ #apiResultsModal .prospect-detail-highlight,#apiResultsModal .api-panel-facts{grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){
+ #apiResultsModal .api-results-list{grid-template-columns:1fr}
+ #apiResultsModal .prospect-card-metrics{grid-template-columns:1fr 1.2fr}
+ #apiResultsModal .prospect-card-footer{flex-direction:row}
+}
 </style>
 </head>
 <body class="landing-mode">
@@ -8914,37 +8965,32 @@ function suggestedPriceRange(l){
 }
 function apiResultCardHTML(l,idx){
  const dup=companyService.findDuplicate(l,leads);
- const image=safeHttpUrl(l.image);
- const source=safeHttpUrl(l.sourceUrl);
  const site=safeHttpUrl(l.site);
  const social=safeHttpUrl(l.instagram);
- const context=String(l.context||"").trim();
- const imageHtml=image
-   ?`<img class="search-result-thumb" src="${esc(image)}" alt="${esc((l.imageDescription||l.name||"Empresa") + " — imagem relacionada")}" loading="lazy" referrerpolicy="no-referrer">`
-   :`<div class="search-result-noimage">Imagem da empresa não confirmada</div>`;
- const infoLines=[
-   l.address?`<b>Endereço:</b> ${esc(l.address)}`:"",
-   l.tel||l.phone?`<b>Telefone:</b> ${esc(l.tel||l.phone)}`:"",
-   site?`<b>Site:</b> <a href="${esc(site)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft)">abrir</a>`:`<b>Site:</b> não encontrado`,
-   social?`<b>Instagram:</b> <a href="${esc(social)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft)">abrir</a>`:"",
-   l.rating?`<b>Avaliação:</b> ${esc(l.rating)}★${l.reviews?" ("+esc(l.reviews)+" avaliações)":""}`:"",
-   l.maps?`<b>Maps:</b> <a href="${esc(l.maps)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-soft)">abrir</a>`:""
-  ].filter(Boolean).join("<br>");
- return `<div class="result-card" id="result_${idx}">
-   <div class="search-result-media">${imageHtml}<div>
-    <div class="result-name">${esc(l.name)} <span class="chip">${chanceLabel(chanceScore(l))} · ${chanceScore(l)}/100</span></div>
-    <div class="result-meta">${esc(l.nicho||"")}${l.cidade?" · "+esc(l.cidade):""}</div>
-    ${context?`<div class="search-result-context">${esc(context.length>220?context.slice(0,217)+"…":context)}</div>`:""}
-   </div></div>
-   <div class="result-meta">${infoLines}</div>
-   <div class="price-suggest">Sugestão de cobrança: <b>R$ ${suggestedPriceRange(l).min} a R$ ${suggestedPriceRange(l).max}</b></div>
-   ${source?`<div class="search-result-source">Fonte: <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(l.sourceTitle||source)}</a></div>`:""}
-   <div class="result-actions" style="margin-top:10px">
-    ${dup?`<span class="chip">Já cadastrada: ${esc(dup.name)}</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite de empresas salvas do plano atingido</span>`:`<button class="primary" style="padding:9px 14px" data-action="save-api-result" data-index="${idx}">＋ Salvar empresa</button>`)}
-    <button class="btn" type="button" data-action="open-api-details" data-index="${idx}">Ver detalhes</button>
-    ${(l.address||l.cidade)?`<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent([l.address,l.cidade,l.estado].filter(Boolean).join(', '))}">Rota</a>`:""}
+ const price=suggestedPriceRange(l);
+ const score=chanceScore(l);
+ const phone=l.tel||l.phone||"";
+ return `<article class="result-card prospect-opportunity-card" id="result_${idx}">
+   <div class="prospect-card-top">
+    <div class="prospect-card-identity">
+     <div class="prospect-card-monogram" aria-hidden="true">${esc(String(l.name||"E").trim().charAt(0).toUpperCase())}</div>
+     <div class="prospect-card-title-wrap">
+      <h3 class="result-name">${esc(l.name||"Empresa sem nome")}</h3>
+      <div class="result-meta">${esc([l.nicho,l.cidade,l.estado].filter(Boolean).join(" · ")||"Localização não informada")}</div>
+     </div>
+    </div>
+    <span class="prospect-score">${score}/100</span>
    </div>
-  </div>`;
+   <div class="prospect-card-metrics">
+    <div class="prospect-metric"><span>Potencial</span><strong>${chanceLabel(score)}</strong></div>
+    <div class="prospect-metric prospect-price"><span>Sugestão de Landing Page</span><strong>R$ ${price.min} a R$ ${price.max}</strong></div>
+   </div>
+   <div class="prospect-card-footer">
+    <button class="btn prospect-details-btn" type="button" data-action="open-api-details" data-index="${idx}">Ver detalhes <span aria-hidden="true">→</span></button>
+    ${dup?`<span class="chip prospect-saved-chip">Já cadastrada</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite atingido</span>`:`<button class="primary prospect-save-btn" type="button" data-action="save-api-result" data-index="${idx}">＋ Salvar</button>`)}
+   </div>
+   <div class="prospect-card-availability">${phone?'<span>Telefone disponível</span>':'<span>Telefone não encontrado</span>'}${social?'<span>Instagram disponível</span>':''}${site?'<span>Site disponível</span>':'<span>Sem site identificado</span>'}</div>
+  </article>`;
 }
 let apiResultSelected=-1;
 function renderApiResultsList(){
@@ -8985,30 +9031,48 @@ function renderApiResultPanel(){
  const panel=document.getElementById("apiResultsPanel");
  if(!panel)return;
  const l=apiResultsData[apiResultSelected];
- if(!l){panel.innerHTML=`<div class="empty">Escolha uma empresa na lista para ver os detalhes.</div>`;return}
+ if(!l){panel.innerHTML=`<div class="empty">Selecione uma empresa e abra seus detalhes.</div>`;return}
  const idx=apiResultSelected;
  const score=chanceScore(l);
  const site=safeHttpUrl(l.site);
+ const social=safeHttpUrl(l.instagram);
+ const maps=safeHttpUrl(l.maps);
+ const source=safeHttpUrl(l.sourceUrl);
  const dup=companyService.findDuplicate(l,leads);
  const phone=l.tel||l.phone||"";
+ const price=suggestedPriceRange(l);
  const approach=!site
-   ?"A empresa não tem site. Ofereça um site simples para captar clientes pelo Google."
+   ?"A empresa não tem site identificado. Apresente uma Landing Page objetiva para facilitar que novos clientes encontrem e contactem o negócio."
    :!phone
-   ?"Tem site, mas não há telefone. Comece pelo Instagram ou pelo Maps."
-   :"Tem site e telefone. Ligue ou mande mensagem com uma sugestão específica de melhoria.";
+   ?"Há um site identificado, mas nenhum telefone confirmado. Verifique o Instagram ou o Maps antes de iniciar o contato."
+   :"A empresa tem site e telefone. Entre em contato com uma sugestão específica de melhoria para a presença digital.";
+ const whatsapp=phone?`https://wa.me/${String(phone).replace(/\D/g,"")}`:"";
+ const details=[
+   l.address?`<div><dt>Endereço</dt><dd>${esc(l.address)}</dd></div>`:"",
+   l.email?`<div><dt>E-mail</dt><dd>${esc(l.email)}</dd></div>`:"",
+   l.facebook?`<div><dt>Facebook</dt><dd><a href="${esc(safeHttpUrl(l.facebook))}" target="_blank" rel="noopener noreferrer">Abrir perfil</a></dd></div>`:"",
+   l.rating?`<div><dt>Avaliação</dt><dd>${esc(l.rating)}★${l.reviews?" · "+esc(l.reviews)+" avaliações":""}</dd></div>`:"",
+   maps?`<div><dt>Google Maps</dt><dd><a href="${esc(maps)}" target="_blank" rel="noopener noreferrer">Abrir localização</a></dd></div>`:"",
+   l.context?`<div class="prospect-detail-context"><dt>Contexto encontrado</dt><dd>${esc(l.context)}</dd></div>`:"",
+   source?`<div><dt>Fonte da pesquisa</dt><dd><a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(l.sourceTitle||"Consultar fonte")}</a></dd></div>`:""
+ ].filter(Boolean).join("");
  panel.innerHTML=`
-  <h3 class="api-panel-name">${esc(l.name)}</h3>
-  <p class="api-panel-chance"><span class="chip">${chanceLabel(score)} · ${score}/100</span></p>
-  <dl class="api-panel-facts">
-    <div><dt>Nicho e cidade</dt><dd>${esc([l.nicho,l.cidade].filter(Boolean).join(" · ")||"—")}</dd></div>
+  <div class="prospect-detail-heading">
+   <div><span class="prospect-detail-eyebrow">FICHA DA OPORTUNIDADE</span><h3 class="api-panel-name">${esc(l.name)}</h3><p class="api-panel-sub">${esc([l.nicho,l.cidade,l.estado].filter(Boolean).join(" · "))}</p></div>
+   <span class="prospect-score">${score}/100</span>
+  </div>
+  <div class="prospect-detail-highlight"><div><span>Potencial</span><strong>${chanceLabel(score)}</strong></div><div><span>Sugestão de cobrança</span><strong>R$ ${price.min} a R$ ${price.max}</strong></div></div>
+  <section class="prospect-detail-section"><h4>Contato e presença digital</h4><dl class="api-panel-facts">
     <div><dt>Telefone</dt><dd>${phone?esc(phone):"Não encontrado"}</dd></div>
-    <div><dt>Site</dt><dd>${site?`<a href="${esc(site)}" target="_blank" rel="noopener noreferrer">Abrir site</a>`:"Não encontrado"}</dd></div>
-    <div><dt>Avaliação</dt><dd>${l.rating?esc(l.rating)+"★"+(l.reviews?" ("+esc(l.reviews)+" avaliações)":""):"—"}</dd></div>
-  </dl>
-  <p class="api-panel-approach"><strong>Abordagem sugerida.</strong> ${esc(approach)}</p>
-  <div class="api-panel-actions">
-    ${dup?`<span class="chip">Já cadastrada: ${esc(dup.name)}</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite de empresas salvas do plano atingido</span>`:`<button class="primary" type="button" data-action="save-api-result" data-index="${idx}">Salvar empresa</button>`)}
-    ${promptBuilderHref(l)?`<a class="btn" href="${esc(promptBuilderHref(l))}" target="_blank" rel="noopener noreferrer">Criar prompt</a>`:""}
+    <div><dt>Site</dt><dd>${site?`<a href="${esc(site)}" target="_blank" rel="noopener noreferrer">Abrir site ↗</a>`:"Não encontrado"}</dd></div>
+    <div><dt>Instagram</dt><dd>${social?`<a href="${esc(social)}" target="_blank" rel="noopener noreferrer">Abrir Instagram ↗</a>`:"Não encontrado"}</dd></div>
+    ${details}
+  </dl></section>
+  <section class="prospect-detail-section"><h4>Próximo passo recomendado</h4><p class="api-panel-approach">${esc(approach)}</p></section>
+  <div class="prospect-detail-actions">
+    ${phone?`<a class="primary" href="${esc(whatsapp)}" target="_blank" rel="noopener noreferrer">Abordar pelo WhatsApp ↗</a>`:social?`<a class="primary" href="${esc(social)}" target="_blank" rel="noopener noreferrer">Abordar pelo Instagram ↗</a>`:""}
+    ${social&&phone?`<a class="btn" href="${esc(social)}" target="_blank" rel="noopener noreferrer">Ver Instagram ↗</a>`:""}
+    ${dup?`<span class="chip">Já cadastrada: ${esc(dup.name)}</span>`:(!prospectPlanHasSaveCapacity()?`<span class="chip plan-cap-warning">Limite de empresas salvas atingido</span>`:`<button class="btn prospect-detail-save" type="button" data-action="save-api-result" data-index="${idx}">＋ Salvar empresa</button>`)}
   </div>`;
 }
 function saveApiResult(idx){

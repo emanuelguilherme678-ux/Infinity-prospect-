@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://infinity-prospect.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://infinity-prospect.vercel.app/politica-privacidade</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://infinity-prospect.vercel.app/termos-de-uso</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://infinity-prospect.vercel.app/politica-cookies</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://infinity-prospect.vercel.app/politica-reembolso</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

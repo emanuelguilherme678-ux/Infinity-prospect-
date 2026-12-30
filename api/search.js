@@ -115,18 +115,24 @@ async function validateSupabaseToken(token) {
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     return { ok: false, status: 500, message: 'Supabase não configurado no servidor. Adicione SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY na Vercel.' };
   }
+  // Timeout curto: uma função serverless presa aqui segura a conexão e atrasa as demais.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       headers: {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${token}`,
       },
+      signal: controller.signal,
     });
     if (!r.ok) return { ok: false, status: 401, message: 'Sessão inválida ou expirada.' };
     const user = await r.json();
     return { ok: true, user };
   } catch {
     return { ok: false, status: 502, message: 'Não foi possível validar a sessão agora.' };
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -249,6 +255,26 @@ function normalizeResults(payload, niche, city) {
   return normalized.slice(0, MAX_CLIENT_RESULTS);
 }
 
+// Chama uma função do Supabase com o token do próprio usuário (auth.uid() funciona).
+async function rpcAsUser(name, args, token) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+      method: 'POST',
+      headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(args || {}),
+      signal: controller.signal,
+    });
+    const data = await r.json().catch(() => null);
+    return { ok: r.ok, data, message: clean(data?.message || '', 200) };
+  } catch {
+    return { ok: false, data: null, message: 'unavailable' };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 const GEOAPIFY_GEOCODE_ENDPOINT = 'https://api.geoapify.com/v1/geocode/search';
 const GEOAPIFY_PLACES_ENDPOINT = 'https://api.geoapify.com/v2/places';
 const DEFAULT_GEO_CATEGORIES = 'commercial,catering,service,healthcare,leisure,office';
@@ -361,6 +387,7 @@ async function buildGeoResults(cidade, nicho, categories) {
   });
 }
 
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -391,18 +418,35 @@ export default async function handler(req, res) {
     return json(res, 400, { ok: false, message: 'Informe o nicho e a cidade para pesquisar.' });
   }
 
-  const query = clean(
-    explicitQuery || `${nicho} em ${cidade}, Brasil${servico ? ` ${servico}` : ''} empresas endereço telefone site Instagram`,
-    MAX_QUERY_CHARS
-  );
+  // Proteções que antes ficavam só no navegador: limite de ritmo e cota do plano.
+  const rate = await rpcAsUser('enforce_api_rate_limit', { p_max_requests: 8, p_window_seconds: 60 }, token);
+  if (!rate.ok) return json(res, 503, { ok: false, message: 'Não foi possível validar o uso agora. Tente novamente.' });
+  const rateRow = Array.isArray(rate.data) ? rate.data[0] : rate.data;
+  if (rateRow && rateRow.allowed === false) {
+    res.setHeader('Retry-After', String(rateRow.retry_after_seconds || 60));
+    return json(res, 429, { ok: false, message: 'Muitas buscas em pouco tempo. Aguarde um minuto e tente de novo.' });
+  }
+
+  const quota = await rpcAsUser('consume_search', {}, token);
+  if (!quota.ok) {
+    if (String(quota.message).includes('SEARCH_LIMIT')) {
+      return json(res, 402, { ok: false, message: 'Você atingiu o limite de buscas do seu plano.' });
+    }
+    return json(res, 403, { ok: false, message: 'Não foi possível confirmar seu plano para esta busca.' });
+  }
 
   // 1) Geoapify encontra as empresas; 2) Tavily complementa imagem e site.
-  // Se a Geoapify não estiver configurada ou não achar nada, usa só a Tavily, como antes.
+  // Se a Geoapify não estiver configurada ou não achar nada, usa só a Tavily.
   const categories = clean(body.categories, 200);
   const geoData = await buildGeoResults(cidade, nicho, categories);
   if (geoData && geoData.length) {
     return json(res, 200, { ok: true, data: geoData, meta: { count: geoData.length, source: 'geoapify', authenticatedUser: !!authResult.user?.id } });
   }
+
+  const query = clean(
+    explicitQuery || `${nicho} em ${cidade}, Brasil${servico ? ` ${servico}` : ''} empresas endereço telefone site Instagram`,
+    MAX_QUERY_CHARS
+  );
 
   const result = await searchTavily(query);
   if (!result.ok) return json(res, result.status, { ok: false, message: result.message });

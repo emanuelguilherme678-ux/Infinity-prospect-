@@ -6,7 +6,7 @@
 <meta name="description" content="Infinity Sites — plataforma de prospecção B2B para encontrar empresas, organizar leads e acompanhar oportunidades comerciais.">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Infinity Sites — Prospecção B2B e geração de leads">
+<meta property="og:title" content="Infinity Sites">
 <meta property="og:description" content="Encontre empresas por nicho e cidade e organize sua prospecção em um só lugar.">
 <meta property="og:url" content="https://infinity-prospect.vercel.app/">
 <meta property="og:image" content="https://infinity-prospect.vercel.app/og-image.png">
@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Encontre empresas e organize sua prospecção.">
 <meta name="twitter:image" content="https://infinity-prospect.vercel.app/og-image.png">
 <meta name="theme-color" content="#0b0a10">
-<title>Infinity Sites — Prospecção B2B e geração de leads</title>
+<title>Infinity Sites</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8' stroke='%23a557ff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='4' cy='12' r='2' fill='%23a557ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3812,7 +3812,7 @@ section.view[data-view="admin"] #offerEditorCancel,section.view[data-view="admin
 <footer class="site-footer">
   <div class="site-footer-main">
     <div><strong>INFINITY SITES</strong><p>Prospecção e organização de oportunidades comerciais.</p></div>
-    <div class="site-footer-links"><a href="/prospeccao-b2b.html">Prospecção B2B</a><a href="/sobre.html">Sobre</a><a href="/politica-privacidade">Privacidade</a><a href="/termos-de-uso">Termos de uso</a><a href="/politica-cookies">Cookies</a><a href="/politica-reembolso">Reembolso</a><a href="/obrigado.html">Obrigado</a></div>
+    <div class="site-footer-links"><a href="/politica-privacidade">Privacidade</a><a href="/termos-de-uso">Termos de uso</a><a href="/politica-cookies">Cookies</a><a href="/politica-reembolso">Reembolso</a></div>
     <div class="site-footer-contact"><span>WhatsApp</span><a href="https://wa.me/558494115435" target="_blank" rel="noopener">+55 84 94115-435</a></div>
   </div>
   <div class="site-footer-meta"><span>Autor: Equipe Infinity Sites</span><span>Atualizado em 30/09/2026</span></div>
@@ -6365,7 +6365,7 @@ var qrcode = function() {
 const SUPABASE_CONFIG={url:"https://bzpqsyjsnqcsseswtsvu.supabase.co",publishableKey:"sb_publishable_deuB8cNEoB5re7_hqxvnXw_tiVpJ7L8",requireAuth:false};
 const SUPABASE_READY=!!(SUPABASE_CONFIG.url&&SUPABASE_CONFIG.publishableKey&&window.supabase?.createClient);
 try{localStorage.removeItem("sb-bzpqsyjsnqcsseswtsvu-auth-token")}catch{}
-const supabaseClient=SUPABASE_READY?window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.publishableKey,{auth:{autoRefreshToken:true,persistSession:true,storage:window.sessionStorage,storageKey:"infinity-auth-session-v2",detectSessionInUrl:true,flowType:"pkce"}}):null;
+const supabaseClient=SUPABASE_READY?window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.publishableKey,{auth:{autoRefreshToken:true,persistSession:true,storage:window.localStorage,storageKey:"infinity-auth-session-v2",detectSessionInUrl:true,flowType:"pkce"}}):null;
 let authSession=null;
 let authUser=null;
 let authMode="login";
